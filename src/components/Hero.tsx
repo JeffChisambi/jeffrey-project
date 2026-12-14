@@ -1,7 +1,7 @@
 import React from 'react';
 import { BRAND_LOGOS, LINKS } from '../data/content';
+import { HeroVideo } from './HeroVideo';
 import { BrandLogoItem } from './Icons';
-import { SilkShader } from './SilkShader';
 
 const LINE_1 = ['Branding', 'that', 'you'];
 const LINE_2 = ['need', 'Indeed'];
@@ -12,9 +12,9 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="top" className="pf-hero">
-      {/* Live WebGL monochrome flowing silk/smoke shader */}
+      {/* Seamless looping monochrome smoky silk hero video */}
       <div className="pf-hero-shader-wrap">
-        <SilkShader intensity={1.08} />
+        <HeroVideo />
       </div>
 
       {/* Main Centered Hero Stack */}

@@ -1,9 +1,9 @@
 import React from 'react';
 import { Dribbble, Instagram, Mail, Twitter } from 'lucide-react';
 import { LINKS } from '../data/content';
+import { HeroVideo } from './HeroVideo';
 import { PortfoliteLogoIcon } from './Icons';
 import { Reveal } from './Reveal';
-import { SilkShader } from './SilkShader';
 
 export const FooterCta: React.FC = () => {
   return (
@@ -11,16 +11,16 @@ export const FooterCta: React.FC = () => {
       <div className="pf-container">
         <Reveal>
           <div className="pf-cta-banner">
-            {/* Subtle matching liquid silk backdrop */}
+            {/* Subtle matching looping silk wave video backdrop */}
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                opacity: 0.65,
+                opacity: 0.58,
                 pointerEvents: 'none',
               }}
             >
-              <SilkShader intensity={0.72} />
+              <HeroVideo />
             </div>
 
             {/* Dark vignette over shader */}
