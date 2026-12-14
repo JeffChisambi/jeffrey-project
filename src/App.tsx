@@ -14,6 +14,7 @@ export const App: React.FC = () => {
   return (
     <div style={{ minHeight: '100vh', background: '#000000', color: '#ffffff' }}>
       <Navbar />
+      <InteractiveAvatar />
       <main>
         <Hero />
         <ProjectsGrid />

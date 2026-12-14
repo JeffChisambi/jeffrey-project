@@ -77,7 +77,7 @@ export const InteractiveAvatar: React.FC = () => {
 
   // Autonomous organic blinking (single & occasional double blink)
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!desktopQuery.matches || reducedMotion.matches) return;
 
@@ -115,7 +115,7 @@ export const InteractiveAvatar: React.FC = () => {
 
   // Main 3D spherical spring-physics gaze + context reaction + velocity + scroll reaction
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!desktopQuery.matches || reducedMotion.matches) return;
 
