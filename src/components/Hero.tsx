@@ -19,11 +19,6 @@ export const Hero: React.FC = () => {
 
       {/* Main Centered Hero Stack */}
       <div className="pf-hero-content">
-        <div className="pf-badge pf-hero-fade" style={{ animationDelay: '60ms', marginBottom: 28 }}>
-          <span className="pf-badge-dot" />
-          <span>Crafting Unique Brand Identities</span>
-        </div>
-
         <h1 className="pf-h1" style={{ maxWidth: 820, marginBottom: 24 }}>
           <span style={{ display: 'block' }}>
             {LINE_1.map((word, idx) => (
