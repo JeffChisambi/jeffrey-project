@@ -47,14 +47,16 @@ export const ProcessSection: React.FC = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
                 <div className="pf-badge">
                   <TargetBadgeIcon />
-                  <span>Design process</span>
+                  <span>Development Process</span>
                 </div>
 
-                <h2 className="pf-h2">Process</h2>
+                <h2 className="pf-h2">From Concept to Deployment</h2>
 
-                <p className="pf-subtitle" style={{ maxWidth: 460 }}>
-                  crafting bold visuals that inspire and elevate brands with thought
-                  process.
+                <p className="pf-subtitle" style={{ maxWidth: 480 }}>
+                  I follow a structured, collaborative engineering process that transforms
+                  ideas into reliable, scalable digital products. Every stage is guided
+                  by clear objectives, thoughtful execution, and a commitment to
+                  quality.
                 </p>
 
                 <div
@@ -72,7 +74,7 @@ export const ProcessSection: React.FC = () => {
                     rel="noopener noreferrer"
                     className="pf-btn pf-btn-primary"
                   >
-                    Book a Free Call
+                    Let&apos;s Discuss Your Project
                   </a>
                   <a href="#projects" className="pf-btn pf-btn-secondary">
                     See Projects

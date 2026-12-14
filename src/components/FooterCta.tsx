@@ -2,8 +2,8 @@ import React from 'react';
 import { Dribbble, Instagram, Mail, Twitter } from 'lucide-react';
 import { LINKS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
-import { PortfoliteLogoIcon } from './Icons';
 import { Reveal } from './Reveal';
+import thelmerLogo from '../assets/thelmer-logo.png';
 
 export const FooterCta: React.FC = () => {
   return (
@@ -57,8 +57,7 @@ export const FooterCta: React.FC = () => {
                   marginBottom: 30,
                 }}
               >
-                Curious about what we can create together? Let&apos;s bring something
-                extraordinary to life!
+                Let&apos;s Build Something Extraordinary.
               </h2>
 
               <a
@@ -103,7 +102,7 @@ export const FooterCta: React.FC = () => {
                 <a
                   href={LINKS.email}
                   className="pf-social-btn"
-                  aria-label="Email hello@framebase.design"
+                  aria-label="Email jeffrey@magengrim.com"
                 >
                   <Mail size={16} strokeWidth={1.6} />
                 </a>
@@ -115,16 +114,19 @@ export const FooterCta: React.FC = () => {
         {/* Minimal Footer Bottom Bar */}
         <div className="pf-footer-bar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
-            <a href="#top" className="pf-brand" style={{ fontSize: 16 }}>
-              <PortfoliteLogoIcon size={17} />
-              <span>Portfolite</span>
+            <a href="#top" className="pf-brand" aria-label="Thelmer Home">
+              <img
+                src={thelmerLogo}
+                alt="Thelmer"
+                style={{ height: 36, width: 'auto', display: 'block' }}
+              />
             </a>
             <a
               href={LINKS.email}
               className="pf-nav-link"
               style={{ fontSize: 13.5 }}
             >
-              hello@framebase.design
+              jeffrey@magengrim.com
             </a>
           </div>
 
@@ -143,7 +145,7 @@ export const FooterCta: React.FC = () => {
             </a>
           </div>
 
-          <span>All rights reserved, © 2025</span>
+          <span>All rights reserved, © 2026</span>
         </div>
       </div>
     </footer>

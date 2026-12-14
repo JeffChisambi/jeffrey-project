@@ -2,12 +2,13 @@ import profileImg from '../assets/profile.jpg';
 import caseStudy1Img from '../assets/case-study-1.jpg';
 import magengrimImg from '../assets/magengrim.png';
 import marketplaceImg from '../assets/marketplace.jpg';
+import servicesImg from '../assets/services.jpg';
 
 export const LINKS = {
   getStarted: 'https://framer.link/Z1h7gsj',
   bookCall: 'https://cal.com/rick/get-rick-rolled',
   behance: 'https://www.behance.net/',
-  email: 'mailto:hello@framebase.design',
+  email: 'mailto:jeffrey@magengrim.com',
 };
 
 export interface BrandLogo {
@@ -172,30 +173,29 @@ export const PROCESS_IMAGE =
 
 export const PROCESS_STEPS = [
   {
-    number: '1',
+    number: '01',
     icon: 'vision' as const,
-    title: 'Define Your Vision',
+    title: 'Discovery & Planning',
     description:
-      'Find the perfect plan tailored to your needs, offering the right balance of features, flexibility, and value to help you achieve your goals effortlessly.',
+      'Every successful product starts with understanding the problem. I work with you to identify your objectives, understand your requirements, define the project scope, and establish a clear technical roadmap.',
   },
   {
-    number: '2',
+    number: '02',
     icon: 'request' as const,
-    title: 'Submit Your Request',
+    title: 'Design & Development',
     description:
-      'Easily submit your design requirements through our private design portal, ensuring a seamless process where your vision is understood, refined, and brought to life with precision and creativity.',
+      'With a clear direction established, I translate requirements into functional solutions. From interface design and system architecture to frontend and backend development, I build with usability, performance, and scalability in mind.',
   },
   {
-    number: '3',
+    number: '03',
     icon: 'deliver' as const,
-    title: 'Project Delivered',
+    title: 'Testing & Deployment',
     description:
-      'As a dedicated freelancer, I ensure your project is completed with precision and delivered within 2-3 days. With a keen eye for detail and a passion for quality, I bring your vision to life—on time and beyond expectations.',
+      'Before delivery, I thoroughly test the application, resolve issues, and optimise its performance. Once everything is ready, I deploy the solution, provide the necessary documentation, and ensure a smooth handover.',
   },
 ];
 
-export const SERVICES_IMAGE =
-  'https://framerusercontent.com/images/p6Im6dfknHAI0ig4NqDcO4WNpc.jpg?width=898&height=1200';
+export const SERVICES_IMAGE = servicesImg;
 
 export const SERVICE_TAGS = [
   'Full-Stack Development',
