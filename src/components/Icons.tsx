@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BrandLogo } from '../data/content';
 
 export const PortfoliteLogoIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
@@ -72,71 +72,18 @@ export const ArrowUpRightIcon: React.FC<{ size?: number }> = ({ size = 14 }) => 
   </svg>
 );
 
-const FallbackBrandSvg: React.FC<{ name: string }> = ({ name }) => {
-  switch (name) {
-    case 'Opal':
-      return (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 18, fontWeight: 500, letterSpacing: '-0.02em', color: 'rgba(255,255,255,0.68)' }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.7" />
-            <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.5" />
-          </svg>
-          Opal
-        </span>
-      );
-    case 'Dune':
-      return (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 18, fontWeight: 500, letterSpacing: '-0.02em', color: 'rgba(255,255,255,0.68)' }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 16C7 9 13 6 19 8C17 15 12 18 4 16Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-          </svg>
-          Dune
-        </span>
-      );
-    case 'Oasis':
-      return (
-        <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 20, fontWeight: 500, letterSpacing: '-0.03em', color: 'rgba(255,255,255,0.68)' }}>
-          Oasis
-        </span>
-      );
-    case 'Asterisk':
-      return (
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 18, fontWeight: 400, letterSpacing: '-0.02em', color: 'rgba(255,255,255,0.68)' }}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3V21M3 12H21M5.6 5.6L18.4 18.4M18.4 5.6L5.6 18.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          Asterisk
-        </span>
-      );
-    default:
-      return (
-        <span style={{ display: 'inline-flex', alignItems: 'center', fontSize: 18, fontWeight: 500, letterSpacing: '-0.02em', textDecoration: 'underline', textUnderlineOffset: 4, color: 'rgba(255,255,255,0.68)' }}>
-          Eooks
-        </span>
-      );
-  }
-};
-
 export const BrandLogoItem: React.FC<{ logo: BrandLogo }> = ({ logo }) => {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return <FallbackBrandSvg name={logo.name} />;
-  }
-
   return (
     <img
       src={logo.src}
       alt={logo.name}
-      width={logo.width}
-      height={logo.height}
-      onError={() => setFailed(true)}
+      loading="eager"
       style={{
-        height: 27,
+        height: logo.displayHeight,
         width: 'auto',
-        opacity: 0.76,
-        filter: 'brightness(0) invert(1)',
+        opacity: 0.78,
         objectFit: 'contain',
+        userSelect: 'none',
       }}
     />
   );

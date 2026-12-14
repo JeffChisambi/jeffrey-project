@@ -8,40 +8,34 @@ export const LINKS = {
 export interface BrandLogo {
   name: string;
   src: string;
-  width: number;
-  height: number;
+  displayHeight: number;
 }
 
 export const BRAND_LOGOS: BrandLogo[] = [
   {
-    name: 'Opal',
-    src: 'https://framerusercontent.com/images/otv1rEDn2X7h8TFtKPCksQmAEKQ.svg?width=75&height=17',
-    width: 96,
-    height: 22,
+    name: 'KwathuDrive',
+    src: '/logos/kwathudrive.png',
+    displayHeight: 28,
   },
   {
-    name: 'Dune',
-    src: 'https://framerusercontent.com/images/rrRoFs4icQtustYbIGm5r5DXREI.svg?width=50&height=17',
-    width: 78,
-    height: 24,
+    name: 'KwathuPay',
+    src: '/logos/kwathupay.png',
+    displayHeight: 26,
   },
   {
-    name: 'Oasis',
-    src: 'https://framerusercontent.com/images/hhTRf8RciR9bakkAgIckAkEiQM.svg?width=57&height=18',
-    width: 82,
-    height: 24,
+    name: 'Ophunzila',
+    src: '/logos/ophunzila.png',
+    displayHeight: 24,
   },
   {
-    name: 'Asterisk',
-    src: 'https://framerusercontent.com/images/1ph1389RD4RtUDEfqVhWbujyF7s.svg?width=56&height=20',
-    width: 98,
-    height: 24,
+    name: 'EmployeeUplift',
+    src: '/logos/employeeuplift.png',
+    displayHeight: 30,
   },
   {
-    name: 'Eooks',
-    src: 'https://framerusercontent.com/images/Yn3MOOL9rTXhK9U8MLvSnEoNP8.svg?width=45&height=14',
-    width: 78,
-    height: 22,
+    name: 'Pine',
+    src: '/logos/pine.png',
+    displayHeight: 32,
   },
 ];
 
