@@ -721,15 +721,52 @@ img {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-.pf-projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.pf-projects-section {
+  padding-top: 36px;
 }
 
-@media (max-width: 960px) {
+.pf-projects-wrap {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.pf-projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.pf-projects-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  will-change: transform;
+}
+
+/* Signature Portfolite center-elevated staggered 3-column arch */
+.pf-projects-col-side {
+  padding-top: clamp(72px, 8.6vw, 164px);
+}
+
+.pf-projects-col-center {
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  .pf-projects-wrap {
+    padding: 0 18px;
+  }
+
   .pf-projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .pf-projects-col {
+    display: contents;
   }
 }
 
@@ -742,11 +779,21 @@ img {
 .pf-project-tile {
   position: relative;
   display: block;
-  border-radius: 16px;
+  border-radius: 6px;
   overflow: hidden;
   background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   aspect-ratio: 4 / 4.25;
+}
+
+.pf-project-tile-center {
+  aspect-ratio: 1 / 0.96;
+}
+
+@media (max-width: 900px) {
+  .pf-project-tile-center {
+    aspect-ratio: 4 / 4.25;
+  }
 }
 
 .pf-project-tile img {
