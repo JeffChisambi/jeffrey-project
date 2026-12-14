@@ -580,6 +580,63 @@ img {
   padding: 48px 24px 16px;
 }
 
+/* ============================================================
+   DESKTOP-ONLY TOP-LEFT EYE-TRACKING AVATAR (NO BACKGROUND)
+   ============================================================ */
+.pf-desktop-avatar {
+  display: none;
+  position: absolute;
+  top: 84px;
+  left: max(28px, calc((100vw - var(--container-max)) / 2 + 44px));
+  width: clamp(112px, 10vw, 146px);
+  z-index: 4;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .pf-desktop-avatar {
+    display: block;
+  }
+}
+
+.pf-desktop-avatar-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 512 / 718;
+  background: transparent;
+  overflow: hidden;
+}
+
+.pf-avatar-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pf-avatar-iris {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pf-avatar-face {
+  z-index: 2;
+}
+
 .pf-hero-word {
   display: inline-block;
   opacity: 0;
