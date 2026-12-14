@@ -424,7 +424,8 @@ img {
   left: 0;
   right: 0;
   z-index: 50;
-  height: 70px;
+  min-height: 70px;
+  padding: 14px 0;
   display: flex;
   align-items: center;
   transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
@@ -790,9 +791,20 @@ img {
   aspect-ratio: 1 / 0.96;
 }
 
+.pf-project-tile-wide {
+  margin-top: 14px;
+  aspect-ratio: 2.1 / 1;
+}
+
 @media (max-width: 900px) {
   .pf-project-tile-center {
     aspect-ratio: 4 / 4.25;
+  }
+}
+
+@media (max-width: 600px) {
+  .pf-project-tile-wide {
+    aspect-ratio: 16 / 9;
   }
 }
 

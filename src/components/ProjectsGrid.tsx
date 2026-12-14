@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { GridProject, LINKS, PORTFOLIO_GRID } from '../data/content';
+import { GridProject, LINKS, PORTFOLIO_GRID, WIDE_CASE_STUDY } from '../data/content';
 import { ArrowUpRightIcon } from './Icons';
 import { Reveal } from './Reveal';
 
-const LEFT_COL = PORTFOLIO_GRID.slice(0, 3);
-const CENTER_COL = PORTFOLIO_GRID.slice(3, 6);
-const RIGHT_COL = PORTFOLIO_GRID.slice(6, 9);
+const LEFT_COL = PORTFOLIO_GRID.slice(0, 2);
+const CENTER_COL = PORTFOLIO_GRID.slice(2, 4);
+const RIGHT_COL = PORTFOLIO_GRID.slice(4, 6);
 
 const renderTile = (item: GridProject, delayMs: number, tileIndex: number, isCenter: boolean) => {
   const isExternal = !item.isProfile;
@@ -92,14 +92,37 @@ export const ProjectsGrid: React.FC = () => {
 
           {/* Center Column (1.2fr, elevated focal column matching portfolite.framer.website) */}
           <div ref={centerColRef} className="pf-projects-col pf-projects-col-center">
-            {CENTER_COL.map((item, idx) => renderTile(item, 40 + idx * 70, 3 + idx, true))}
+            {CENTER_COL.map((item, idx) => renderTile(item, 40 + idx * 70, 2 + idx, true))}
           </div>
 
           {/* Right Column (1fr, staggered downward) */}
           <div className="pf-projects-col pf-projects-col-side">
-            {RIGHT_COL.map((item, idx) => renderTile(item, 80 + idx * 70, 6 + idx, false))}
+            {RIGHT_COL.map((item, idx) => renderTile(item, 80 + idx * 70, 4 + idx, false))}
           </div>
         </div>
+
+        {/* Full-width bottom featured case study */}
+        <Reveal delay={140}>
+          <a
+            href={WIDE_CASE_STUDY.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pf-project-tile pf-project-tile-wide"
+            aria-label="View Magengrim Casestudy"
+          >
+            <img
+              src={WIDE_CASE_STUDY.image}
+              alt={WIDE_CASE_STUDY.alt}
+              loading="lazy"
+            />
+            <div className="pf-project-overlay">
+              <span className="pf-case-pill">
+                <span>View Casestudy</span>
+                <ArrowUpRightIcon size={15} />
+              </span>
+            </div>
+          </a>
+        </Reveal>
       </div>
 
       {/* Bottom CTA Row */}

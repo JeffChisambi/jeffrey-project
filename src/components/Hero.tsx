@@ -41,14 +41,15 @@ export const Hero: React.FC = () => {
         <p
           className="pf-subtitle pf-hero-fade"
           style={{
-            maxWidth: 580,
+            maxWidth: 620,
             fontSize: 18,
             marginBottom: 34,
             animationDelay: '460ms',
           }}
         >
-          Elevate your brand with custom identity and package design. Showcase your
-          story through bold visuals and strategic design solutions.
+          I design and build powerful digital experiences, from intuitive web and mobile
+          applications to robust backend systems. I turn complex ideas into functional,
+          scalable software that solves real-world problems.
         </p>
 
         <div

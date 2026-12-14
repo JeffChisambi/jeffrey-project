@@ -26,9 +26,10 @@ export const FaqSection: React.FC = () => {
 
                 <h2 className="pf-h2">Answers</h2>
 
-                <p className="pf-subtitle" style={{ maxWidth: 400 }}>
-                  Find answers to common questions about my design process, services
-                  etc…
+                <p className="pf-subtitle" style={{ maxWidth: 420 }}>
+                  Have questions about my development process, technical expertise, or
+                  services? Find answers to some of the most common questions about
+                  working with me.
                 </p>
 
                 <div
@@ -64,7 +65,7 @@ export const FaqSection: React.FC = () => {
                     rel="noopener noreferrer"
                     className="pf-btn pf-btn-primary"
                   >
-                    Book a Free Call
+                    Book a Consultation
                   </a>
                 </div>
               </div>

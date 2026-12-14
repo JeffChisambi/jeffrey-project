@@ -2,8 +2,9 @@ import React from 'react';
 import {
   ArrowLeftRight,
   Box,
-  Command,
-  Crop,
+  Cloud,
+  Code2,
+  Cpu,
   Eye,
   Gauge,
   Globe,
@@ -12,8 +13,10 @@ import {
   LayoutPanelTop,
   PenTool,
   Presentation,
+  Server,
   Share2,
   Shapes,
+  Smartphone,
   Sparkles,
 } from 'lucide-react';
 import {
@@ -27,18 +30,22 @@ import {
 import { TargetBadgeIcon } from './Icons';
 import { Reveal } from './Reveal';
 
-const ServiceCardIcon: React.FC<{ type: 'crop' | 'command' | 'box' | 'layout' }> = ({
-  type,
-}) => {
+const ServiceCardIcon: React.FC<{
+  type: 'code' | 'cpu' | 'smartphone' | 'server' | 'layout' | 'cloud';
+}> = ({ type }) => {
   switch (type) {
-    case 'crop':
-      return <Crop size={20} strokeWidth={1.6} />;
-    case 'command':
-      return <Command size={20} strokeWidth={1.6} />;
-    case 'box':
-      return <Box size={20} strokeWidth={1.6} />;
+    case 'code':
+      return <Code2 size={20} strokeWidth={1.6} />;
+    case 'cpu':
+      return <Cpu size={20} strokeWidth={1.6} />;
+    case 'smartphone':
+      return <Smartphone size={20} strokeWidth={1.6} />;
+    case 'server':
+      return <Server size={20} strokeWidth={1.6} />;
     case 'layout':
       return <LayoutPanelTop size={20} strokeWidth={1.6} />;
+    case 'cloud':
+      return <Cloud size={20} strokeWidth={1.6} />;
   }
 };
 
@@ -85,14 +92,14 @@ export const ServicesSection: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <div className="pf-badge">
                 <TargetBadgeIcon />
-                <span>Design services</span>
+                <span>Software &amp; Engineering</span>
               </div>
 
               <h2 className="pf-h2">Services</h2>
 
-              <p className="pf-subtitle" style={{ maxWidth: 460 }}>
-                Helping businesses standout with brand identity packaging that
-                captivates and converts effectively.
+              <p className="pf-subtitle" style={{ maxWidth: 480 }}>
+                Designing and engineering complete digital products—from intuitive
+                interfaces and AI systems to scalable cloud infrastructure.
               </p>
 
               {/* 5 Skill Pills */}

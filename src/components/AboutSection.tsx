@@ -32,13 +32,14 @@ export const AboutSection: React.FC = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
               <div>
                 <h2 className="pf-h2" style={{ marginBottom: 18 }}>
-                  Meet Meily
+                  Meet Jeffrey aka Thelmer
                 </h2>
-                <p className="pf-subtitle" style={{ maxWidth: 500 }}>
-                  I&apos;m Meily, a passionate Brand Identity &amp; Package Designer
-                  based in tokyo. I specialize in crafting bold visual identities and
-                  packaging that captivate and inspire, blending creativity with
-                  strategy to elevate brands.
+                <p className="pf-subtitle" style={{ maxWidth: 520 }}>
+                  I&apos;m Jeffrey, a Software Engineer and Digital Product Builder
+                  passionate about using technology to solve meaningful problems. I
+                  specialize in building scalable software, intelligent applications,
+                  and digital experiences, combining engineering, creativity, and
+                  problem-solving to turn ambitious ideas into reality.
                 </p>
               </div>
 

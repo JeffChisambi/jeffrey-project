@@ -1,4 +1,7 @@
 import profileImg from '../assets/profile.jpg';
+import caseStudy1Img from '../assets/case-study-1.jpg';
+import magengrimImg from '../assets/magengrim.png';
+import marketplaceImg from '../assets/marketplace.jpg';
 
 export const LINKS = {
   getStarted: 'https://framer.link/Z1h7gsj',
@@ -54,8 +57,8 @@ export interface GridProject {
 export const PORTFOLIO_GRID: GridProject[] = [
   {
     id: 'proj-1',
-    image: 'https://framerusercontent.com/images/GkhJfmw17Q5eehve51WR25Ijjnk.png?width=880&height=661',
-    href: LINKS.behance,
+    image: caseStudy1Img,
+    href: 'https://investpine.online/',
     alt: 'project img',
     label: 'View Casestudy',
     aspect: 'portrait',
@@ -63,14 +66,6 @@ export const PORTFOLIO_GRID: GridProject[] = [
   {
     id: 'proj-2',
     image: 'https://framerusercontent.com/images/En1SV0rP485Zf5WOrpnHl3Nz658.png?width=960&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
-    label: 'View Casestudy',
-    aspect: 'portrait',
-  },
-  {
-    id: 'proj-3',
-    image: 'https://framerusercontent.com/images/bed888CTflXNK3KFX1R7VhRMtE.png?width=933&height=1200',
     href: LINKS.behance,
     alt: 'project img',
     label: 'View Casestudy',
@@ -94,18 +89,10 @@ export const PORTFOLIO_GRID: GridProject[] = [
     aspect: 'square',
   },
   {
-    id: 'proj-5',
-    image: 'https://framerusercontent.com/images/RYRvZnstUexQMOl8zRyrvDfDT0.png?width=800&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
-    label: 'View Casestudy',
-    aspect: 'portrait',
-  },
-  {
     id: 'proj-6',
-    image: 'https://framerusercontent.com/images/jlIAaI4caPj3oVLaxetMd2RvY.png?width=800&height=1200',
+    image: marketplaceImg,
     href: LINKS.behance,
-    alt: 'project img',
+    alt: 'Marketplace case study',
     label: 'View Casestudy',
     aspect: 'portrait',
   },
@@ -117,30 +104,32 @@ export const PORTFOLIO_GRID: GridProject[] = [
     label: 'View Casestudy',
     aspect: 'portrait',
   },
-  {
-    id: 'proj-8',
-    image: 'https://framerusercontent.com/images/W7bXB4tsou7l5mHYU8sze3sBeg.png?width=933&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
-    label: 'View Casestudy',
-    aspect: 'portrait',
-  },
 ];
 
+export const WIDE_CASE_STUDY: GridProject = {
+  id: 'proj-wide',
+  image: magengrimImg,
+  href: 'https://magengrim.com/',
+  alt: 'Magengrim case study',
+  label: 'View Casestudy',
+  aspect: 'landscape',
+};
+
 export const ABOUT_SKILLS = [
-  'Product Design',
-  'Brand Identity Design',
-  'UX Design',
-  'Branding',
-  'Packaging Design',
-  'Figma',
-  'Photoshop',
+  'Full-Stack Development',
+  'AI Engineering',
+  'Software Architecture',
+  'Web Development',
+  'Mobile Applications',
+  'UI/UX Design',
+  'Machine Learning',
+  'Entrepreneurship',
 ];
 
 export const EXPERIENCE = [
-  { role: 'Freelance', company: 'GreenLeaf Co', period: 'Currently' },
-  { role: 'Brand Designer', company: 'UrbanFit Studio', period: '2023-24' },
-  { role: 'Package Designer', company: 'GreenK Studio', period: '2020-22' },
+  { role: 'Software Engineer', company: 'Cool Enterprises Limited', period: 'Nov 2025 – Nov 2026' },
+  { role: 'Founder & Software Engineer', company: 'Magengrim', period: 'Present' },
+  { role: 'Independent Software Developer', company: 'Freelance', period: 'Ongoing' },
 ];
 
 export const PROFILE_IMAGE = profileImg;
@@ -209,60 +198,77 @@ export const SERVICES_IMAGE =
   'https://framerusercontent.com/images/p6Im6dfknHAI0ig4NqDcO4WNpc.jpg?width=898&height=1200';
 
 export const SERVICE_TAGS = [
-  'Product Design',
-  'Brand Identity Design',
-  'Branding',
-  'Packaging Design',
-  'Mochup Design',
+  'Full-Stack Development',
+  'AI & Machine Learning Engineering',
+  'Web Application Development',
+  'Mobile Application Development',
+  'Backend & API Engineering',
+  'UI/UX Design',
+  'Software Architecture',
+  'Cloud Infrastructure & Deployment',
 ];
 
 export const SERVICE_CARDS = [
   {
-    id: 'brand-identity',
-    icon: 'crop' as const,
-    title: 'Brand Identity',
+    id: 'full-stack',
+    icon: 'code' as const,
+    title: 'Full-Stack Development',
     description:
-      "Crafting unique, memorable brand identities that resonate with your audience — from logos to visual systems — ensuring every touchpoint reflects your brand's essence.",
+      'Building modern, responsive web applications backed by robust architectures, secure APIs, and scalable databases. From frontend interfaces to backend infrastructure, I engineer complete software solutions.',
   },
   {
-    id: 'brand-design',
-    icon: 'command' as const,
-    title: 'Brand Design',
+    id: 'ai-ml',
+    icon: 'cpu' as const,
+    title: 'AI & Machine Learning',
     description:
-      'Designing sleek, impactful packaging that not only looks stunning but also connects with your ideal customers — turning first impressions into lasting brand loyalty.',
+      'Developing intelligent systems that transform data into actionable insights, automate complex processes, and solve real-world problems through machine learning and AI technologies.',
   },
   {
-    id: 'package-design',
-    icon: 'box' as const,
-    title: 'Package Design',
+    id: 'mobile-dev',
+    icon: 'smartphone' as const,
+    title: 'Mobile Application Development',
     description:
-      'Bringing your brand to life through high-fidelity product mockups, giving you a clear, realistic preview of how your packaging and visuals will stand out in the real world.',
+      'Creating intuitive, high-performance mobile applications that deliver seamless experiences across devices, combining thoughtful interfaces with powerful backend systems.',
   },
   {
-    id: 'mochup-design',
+    id: 'backend-api',
+    icon: 'server' as const,
+    title: 'Backend & API Engineering',
+    description:
+      'Engineering secure, reliable, and scalable backend systems. Designing RESTful APIs, database architectures, authentication systems, and integrations that power modern applications.',
+  },
+  {
+    id: 'ui-ux-design',
     icon: 'layout' as const,
-    title: 'Mochup Design',
+    title: 'UI/UX & Product Design',
     description:
-      "Tailored design mockups that align perfectly with your brand's aesthetic — because every detail matters when showcasing your product's true potential.",
+      'Translating ideas into intuitive digital experiences through user-centred design, thoughtful interaction patterns, and clean, functional interfaces.',
+  },
+  {
+    id: 'cloud-devops',
+    icon: 'cloud' as const,
+    title: 'Cloud & DevOps Engineering',
+    description:
+      'Deploying, managing, and optimising production-ready applications using modern infrastructure, containerisation, server management, and automated deployment workflows.',
   },
 ];
 
 export const MARQUEE_ROW_1 = [
-  { label: 'Slide Decks', icon: 'presentation' as const },
-  { label: 'Copywriting', icon: 'pen' as const },
-  { label: 'Brand Graphics', icon: 'image' as const },
-  { label: 'Brand Migration', icon: 'arrows' as const },
-  { label: 'Package Design', icon: 'box' as const },
-  { label: 'Branding', icon: 'sparkle' as const },
+  { label: 'RESTful APIs', icon: 'arrows' as const },
+  { label: 'Database Design', icon: 'layers' as const },
+  { label: 'AI & ML Models', icon: 'sparkle' as const },
+  { label: 'React & TypeScript', icon: 'shapes' as const },
+  { label: 'Mobile Apps', icon: 'box' as const },
+  { label: 'UI/UX Systems', icon: 'pen' as const },
 ];
 
 export const MARQUEE_ROW_2 = [
-  { label: 'Optimization', icon: 'gauge' as const },
-  { label: 'Brand Landing Pages', icon: 'globe' as const },
-  { label: 'Social Media', icon: 'share' as const },
-  { label: 'Icons', icon: 'shapes' as const },
-  { label: 'Brand Visibility', icon: 'eye' as const },
-  { label: 'Brand Integrations', icon: 'layers' as const },
+  { label: 'Performance Tuning', icon: 'gauge' as const },
+  { label: 'Web Applications', icon: 'globe' as const },
+  { label: 'Cloud Deployment', icon: 'share' as const },
+  { label: 'CI/CD Pipelines', icon: 'arrows' as const },
+  { label: 'Observability', icon: 'eye' as const },
+  { label: 'System Architecture', icon: 'layers' as const },
 ];
 
 export const REVIEWS_HERO_IMAGE =
@@ -324,52 +330,56 @@ export const STATS = [
 export const FAQ_IMAGE =
   'https://framerusercontent.com/images/QqqmFNIdzb0HbOiMSHvqZXkwT7w.png?width=1200&height=1200';
 
-export const FAQ_TAGS = ['Product Design', 'Brand Identity Design', 'Branding'];
+export const FAQ_TAGS = [
+  'Full-Stack Development',
+  'AI Engineering',
+  'Software Architecture',
+];
 
 export const FAQ_ITEMS = [
   {
     question: 'What services do you provide?',
     answer:
-      'I specialize in brand identity and package design, with experience in web design, UI/UX, and to create brand experiences.',
+      'I specialize in full-stack software development, web and mobile application development, AI engineering, backend systems, API development, and UI/UX design. I build complete digital solutions tailored to specific business and technical needs.',
   },
   {
     question: 'How do I start working with you?',
     answer:
-      'Simply book a free discovery call or send over a brief about your project, goals, and timeline. We will align on scope and kick off within days.',
+      "Simply reach out through my contact form or book a consultation. We'll discuss your idea, objectives, technical requirements, and the best approach to bringing your project to life.",
   },
   {
-    question: 'What design tools do you use?',
+    question: 'What technologies and tools do you use?',
     answer:
-      'I primarily work in Figma, Adobe Illustrator, Adobe Photoshop, and Blender for high-fidelity 3D packaging mockups and visual systems.',
+      "I work with modern technologies including JavaScript, TypeScript, React, React Native, Node.js, NestJS, PostgreSQL, Docker, and AI/ML technologies. My technology choices depend on the project's requirements, scalability, and long-term objectives.",
   },
   {
     question: 'How long does a project take?',
     answer:
-      'Focused design requests are typically delivered within 2–3 days, while full brand identity and packaging systems generally take 2–4 weeks depending on scope.',
+      'Project timelines depend on complexity, features, and technical requirements. Smaller applications may take a few weeks, while more sophisticated systems can require several months. I establish realistic milestones before development begins.',
   },
   {
     question: 'Do you provide revisions?',
     answer:
-      'Yes — every project includes structured revision rounds so we refine every visual detail together until it aligns seamlessly with your brand vision.',
+      'Yes. I believe in collaborative development. I welcome feedback throughout the project and make adjustments to ensure the final product aligns with the agreed requirements and expectations.',
   },
   {
     question: 'What industries do you work with?',
     answer:
-      'I collaborate with founders and teams across skincare, sustainable packaging, food & beverage, lifestyle, wellness, and modern tech startups.',
+      "I'm interested in building technology solutions across finance, education, healthcare, agriculture, business automation, and other industries where software can solve meaningful problems.",
   },
   {
-    question: 'Do you offer development services?',
+    question: 'Do you offer both design and development?',
     answer:
-      'Alongside brand identity and packaging, I build interactive Framer websites and partner with trusted engineers for custom web development.',
+      'Absolutely. I work across the entire product development process, from UI/UX design and frontend development to backend engineering, database architecture, and deployment.',
   },
   {
     question: 'What is your pricing structure?',
     answer:
-      'Projects are scoped transparently around your deliverables and timeline, with both fixed-fee brand packages and flexible ongoing creative retainers.',
+      'Pricing depends on the scope, complexity, and technical requirements of each project. I provide tailored quotations after understanding the project objectives and expected deliverables.',
   },
   {
-    question: 'Can you redesign my existing website?',
+    question: 'Can you redesign my existing website or application?',
     answer:
-      'Absolutely. I can elevate your existing website with a sharper visual identity, refined typography, and a cohesive, conversion-ready design system.',
+      'Yes. I can help modernize existing digital products through improved interfaces, better performance, cleaner architecture, enhanced functionality, and scalable backend solutions.',
   },
 ];
