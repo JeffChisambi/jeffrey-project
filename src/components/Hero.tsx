@@ -3,8 +3,17 @@ import { BRAND_LOGOS, LINKS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
 import { BrandLogoItem, ScrollDownChevronIcon } from './Icons';
 
-const LINE_1 = ['Branding', 'that', 'you'];
-const LINE_2 = ['need', 'Indeed'];
+const HERO_WORDS = [
+  'Developing',
+  'Software',
+  'That',
+  'Stand',
+  'Out',
+  'and',
+  'Stand',
+  'for',
+  'Something',
+];
 
 export const Hero: React.FC = () => {
   // Repeat logos 4x in each half for an ultra-smooth seamless marquee on ultra-wide screens
@@ -19,33 +28,18 @@ export const Hero: React.FC = () => {
 
       {/* Main Centered Hero Stack */}
       <div className="pf-hero-content">
-        <h1 className="pf-h1" style={{ maxWidth: 960, marginBottom: 20 }}>
-          <span style={{ display: 'block' }}>
-            {LINE_1.map((word, idx) => (
-              <React.Fragment key={word}>
-                <span
-                  className="pf-hero-word"
-                  style={{ animationDelay: `${130 + idx * 75}ms` }}
-                >
-                  {word}
-                </span>
-                {idx < LINE_1.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </span>
-          <span style={{ display: 'block' }}>
-            {LINE_2.map((word, idx) => (
-              <React.Fragment key={word}>
-                <span
-                  className="pf-hero-word"
-                  style={{ animationDelay: `${360 + idx * 80}ms` }}
-                >
-                  {word}
-                </span>
-                {idx < LINE_2.length - 1 && ' '}
-              </React.Fragment>
-            ))}
-          </span>
+        <h1 className="pf-h1" style={{ maxWidth: 1020, marginBottom: 22 }}>
+          {HERO_WORDS.map((word, idx) => (
+            <React.Fragment key={`${word}-${idx}`}>
+              <span
+                className="pf-hero-word"
+                style={{ animationDelay: `${100 + idx * 55}ms` }}
+              >
+                {word}
+              </span>
+              {idx < HERO_WORDS.length - 1 && ' '}
+            </React.Fragment>
+          ))}
         </h1>
 
         <p
@@ -68,7 +62,7 @@ export const Hero: React.FC = () => {
             alignItems: 'center',
             justifyContent: 'center',
             flexWrap: 'wrap',
-            gap: 16,
+            gap: 18,
             animationDelay: '560ms',
           }}
         >
@@ -76,11 +70,11 @@ export const Hero: React.FC = () => {
             href={LINKS.getStarted}
             target="_blank"
             rel="noopener noreferrer"
-            className="pf-btn pf-btn-primary"
+            className="pf-btn pf-btn-primary pf-btn-hero"
           >
             Get Started Now
           </a>
-          <a href="#projects" className="pf-btn pf-btn-secondary">
+          <a href="#projects" className="pf-btn pf-btn-secondary pf-btn-hero">
             See Projects
           </a>
         </div>
