@@ -1,3 +1,5 @@
+import profileImg from '../assets/profile.jpg';
+
 export const LINKS = {
   getStarted: 'https://framer.link/Z1h7gsj',
   bookCall: 'https://cal.com/rick/get-rick-rolled',
@@ -76,7 +78,7 @@ export const PORTFOLIO_GRID: GridProject[] = [
   },
   {
     id: 'profile-tile',
-    image: 'https://framerusercontent.com/images/roWFLkzHAotwSx5UxGPxpxMeA.jpg?width=904&height=1200',
+    image: profileImg,
     href: '#about-me',
     alt: 'profile pic',
     isProfile: true,
@@ -141,8 +143,7 @@ export const EXPERIENCE = [
   { role: 'Package Designer', company: 'GreenK Studio', period: '2020-22' },
 ];
 
-export const PROFILE_IMAGE =
-  'https://framerusercontent.com/images/roWFLkzHAotwSx5UxGPxpxMeA.jpg?width=904&height=1200';
+export const PROFILE_IMAGE = profileImg;
 
 export const RECENT_WORKS = [
   {

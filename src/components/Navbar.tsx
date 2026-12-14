@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { LINKS } from '../data/content';
-import { PortfoliteLogoIcon, SparkleOutlineIcon } from './Icons';
+import thelmerLogo from '../assets/thelmer-logo.png';
 
 const NAV_ITEMS = [
   { label: 'Services', href: '#services' },
@@ -25,9 +24,12 @@ export const Navbar: React.FC = () => {
     <>
       <header className={`pf-navbar ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="pf-navbar-inner">
-          <a href="#top" className="pf-brand" aria-label="Portfolite Home">
-            <PortfoliteLogoIcon size={20} />
-            <span>Portfolite</span>
+          <a href="#top" className="pf-brand" aria-label="Thelmer Home">
+            <img
+              src={thelmerLogo}
+              alt="Thelmer"
+              style={{ height: 52, width: 'auto', display: 'block' }}
+            />
           </a>
 
           <nav className="pf-nav-links" aria-label="Primary Navigation">
@@ -36,15 +38,6 @@ export const Navbar: React.FC = () => {
                 {item.label}
               </a>
             ))}
-            <a
-              href={LINKS.getStarted}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pf-btn-pill"
-            >
-              <SparkleOutlineIcon size={15} />
-              <span>Get Template</span>
-            </a>
           </nav>
 
           <button
@@ -72,17 +65,6 @@ export const Navbar: React.FC = () => {
               {item.label}
             </a>
           ))}
-          <a
-            href={LINKS.getStarted}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pf-btn-pill"
-            style={{ width: 'fit-content', marginTop: 6 }}
-            onClick={() => setMenuOpen(false)}
-          >
-            <SparkleOutlineIcon size={15} />
-            <span>Get Template</span>
-          </a>
         </div>
       )}
     </>

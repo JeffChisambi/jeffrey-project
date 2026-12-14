@@ -4,12 +4,8 @@ import { HeroVideo } from './HeroVideo';
 import { BrandLogoItem, ScrollDownChevronIcon } from './Icons';
 
 const HERO_WORDS = [
-  'Developing',
   'Software',
   'That',
-  'Stand',
-  'Out',
-  'and',
   'Stand',
   'for',
   'Something',
@@ -45,9 +41,9 @@ export const Hero: React.FC = () => {
         <p
           className="pf-subtitle pf-hero-fade"
           style={{
-            maxWidth: 468,
-            fontSize: 14.5,
-            marginBottom: 30,
+            maxWidth: 580,
+            fontSize: 18,
+            marginBottom: 34,
             animationDelay: '460ms',
           }}
         >
