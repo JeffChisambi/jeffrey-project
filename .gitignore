@@ -11,5 +11,10 @@ desktop.ini
 .env
 .env.local
 
+# Dependencies & Build
+node_modules/
+dist/
+*.tsbuildinfo
+
 # Logs
 *.log
