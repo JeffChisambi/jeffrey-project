@@ -619,7 +619,17 @@ img {
   display: block;
   flex-shrink: 0;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+  animation: pfOrbBreathe 4.4s ease-in-out infinite;
   transition: filter 0.35s var(--ease-framer), transform 0.35s var(--ease-framer);
+}
+
+@keyframes pfOrbBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
 }
 
 .pf-orb-btn.is-active,
@@ -636,6 +646,151 @@ img {
 
 .pf-orb-btn.is-spinning {
   animation: pfOrbSpin 0.65s var(--ease-framer);
+}
+
+.pf-orb-btn.is-dizzy {
+  animation: pfOrbDizzy 0.55s ease-in-out infinite;
+}
+
+.pf-orb-btn.is-bliss {
+  animation: pfOrbBliss 0.45s ease-in-out infinite;
+}
+
+.pf-orb-btn.is-charging {
+  filter:
+    drop-shadow(0 0 30px rgba(255, 255, 255, 0.58))
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
+  animation: pfOrbCharge 0.14s linear infinite;
+}
+
+@keyframes pfOrbDizzy {
+  0%, 100% {
+    transform: rotate(-7deg) translateX(-2px);
+  }
+  50% {
+    transform: rotate(7deg) translateX(2px);
+  }
+}
+
+@keyframes pfOrbBliss {
+  0%, 100% {
+    transform: scale(1.04, 0.96) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.97, 1.04) rotate(2deg);
+  }
+}
+
+@keyframes pfOrbCharge {
+  0% {
+    transform: scale(0.92, 0.89) translate(-1px, 1px);
+  }
+  50% {
+    transform: scale(0.9, 0.93) translate(1px, -1px);
+  }
+  100% {
+    transform: scale(0.92, 0.89) translate(-1px, 0);
+  }
+}
+
+.pf-orb-progress {
+  transition: stroke-dashoffset 0.18s linear;
+}
+
+.pf-orb-spiral {
+  transform-origin: 0 0;
+  animation: pfSpiralSpin 0.9s linear infinite;
+}
+
+@keyframes pfSpiralSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Global click subtle pulse ripple */
+.pf-orb-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  animation: pfOrbRipple 0.65s var(--ease-framer) forwards;
+}
+
+@keyframes pfOrbRipple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+/* Charge-up starburst particle explosion */
+.pf-orb-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pf-orb-burst-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 13px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  transform-origin: center;
+  animation: pfOrbBurstStar 0.75s var(--ease-framer) forwards;
+}
+
+@keyframes pfOrbBurstStar {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--burst-angle)) translateY(0) scale(0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--burst-angle)) translateY(-56px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--burst-angle)) translateY(-76px) scale(0.3);
+  }
+}
+
+/* Auto-fading section & reaction micro-whisper toast */
+.pf-orb-whisper {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 12px);
+  transform: translateY(-50%);
+  padding: 7px 13px;
+  border-radius: 9999px;
+  background: rgba(12, 12, 12, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: pfWhisperIn 0.28s var(--ease-framer) forwards;
+}
+
+@keyframes pfWhisperIn {
+  from {
+    opacity: 0;
+    transform: translate(-6px, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, -50%) scale(1);
+  }
 }
 
 .pf-orb-btn.is-sparkling {
@@ -853,12 +1008,61 @@ img {
   flex-shrink: 0;
 }
 
-.pf-orb-quip {
+.pf-orb-head-copy {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pf-orb-quip {
   font-size: 12.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
   letter-spacing: -0.005em;
+}
+
+.pf-orb-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.01em;
+}
+
+.pf-orb-row-label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  margin-bottom: 6px;
+}
+
+.pf-orb-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.pf-orb-sound-btn {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s var(--ease-framer);
+}
+
+.pf-orb-sound-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pf-orb-sound-btn.is-on {
+  color: #050505;
+  background: #ffffff;
+  border-color: #ffffff;
+  font-weight: 500;
 }
 
 .pf-orb-close {
