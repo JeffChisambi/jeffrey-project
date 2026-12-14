@@ -162,7 +162,7 @@ export const AboutSection: React.FC = () => {
                   <div className="pf-project-overlay">
                     <span className="pf-case-pill">
                       <span>View Casestudy</span>
-                      <ArrowUpRightIcon size={13} />
+                      <ArrowUpRightIcon size={14} />
                     </span>
                   </div>
                 </a>

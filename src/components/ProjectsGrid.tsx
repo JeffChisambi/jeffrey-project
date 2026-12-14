@@ -15,19 +15,18 @@ const renderTile = (item: GridProject, delayMs: number, tileIndex: number, isCen
         href={item.href}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
-        className={`pf-project-tile${isCenter ? ' pf-project-tile-center' : ''}`}
+        className={`pf-project-tile${isCenter ? ' pf-project-tile-center' : ''}${item.isProfile ? ' pf-project-tile-profile' : ''}`}
         aria-label={item.isProfile ? 'About Me' : `View Casestudy ${tileIndex + 1}`}
       >
         <img
           src={item.image}
           alt={item.alt}
           loading="lazy"
-          className={item.isProfile ? 'pf-img-mono' : undefined}
         />
         <div className="pf-project-overlay">
           <span className="pf-case-pill">
             <span>{item.isProfile ? 'About Me' : 'View Casestudy'}</span>
-            <ArrowUpRightIcon size={13} />
+            <ArrowUpRightIcon size={15} />
           </span>
         </div>
       </a>
