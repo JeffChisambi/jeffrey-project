@@ -26,8 +26,8 @@ export const ProcessSection: React.FC = () => {
               <div
                 className="pf-media-frame"
                 style={{
-                  aspectRatio: '4 / 4.8',
-                  maxHeight: 620,
+                  aspectRatio: '4 / 4.55',
+                  maxHeight: 680,
                   width: '100%',
                 }}
               >

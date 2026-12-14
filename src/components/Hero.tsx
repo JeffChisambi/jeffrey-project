@@ -19,7 +19,7 @@ export const Hero: React.FC = () => {
 
       {/* Main Centered Hero Stack */}
       <div className="pf-hero-content">
-        <h1 className="pf-h1" style={{ maxWidth: 820, marginBottom: 24 }}>
+        <h1 className="pf-h1" style={{ maxWidth: 960, marginBottom: 20 }}>
           <span style={{ display: 'block' }}>
             {LINE_1.map((word, idx) => (
               <React.Fragment key={word}>
@@ -51,8 +51,9 @@ export const Hero: React.FC = () => {
         <p
           className="pf-subtitle pf-hero-fade"
           style={{
-            maxWidth: 505,
-            marginBottom: 34,
+            maxWidth: 468,
+            fontSize: 14.5,
+            marginBottom: 30,
             animationDelay: '460ms',
           }}
         >
@@ -67,7 +68,7 @@ export const Hero: React.FC = () => {
             alignItems: 'center',
             justifyContent: 'center',
             flexWrap: 'wrap',
-            gap: 14,
+            gap: 16,
             animationDelay: '560ms',
           }}
         >
@@ -106,16 +107,16 @@ export const Hero: React.FC = () => {
           position: 'relative',
           zIndex: 2,
           width: '100%',
-          maxWidth: 1020,
+          maxWidth: 1120,
           margin: '0 auto',
-          padding: '8px 16px 0',
+          padding: '6px 16px 0',
           animationDelay: '780ms',
         }}
       >
         <div className="pf-marquee-mask">
           <div
             className="pf-marquee-track pf-marquee-left"
-            style={{ ['--marquee-duration' as string]: '34s' }}
+            style={{ ['--marquee-duration' as string]: '36s' }}
           >
             {[0, 1].map((dup) => (
               <div
@@ -123,8 +124,8 @@ export const Hero: React.FC = () => {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 64,
-                  paddingRight: 64,
+                  gap: 88,
+                  paddingRight: 88,
                 }}
               >
                 {marqueeItems.map((logo, idx) => (

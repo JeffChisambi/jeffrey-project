@@ -51,10 +51,10 @@ const AnimatedCounter: React.FC<{ target: number; suffix: string }> = ({
       ref={elRef}
       style={{
         fontFamily: 'var(--font-display)',
-        fontSize: 'clamp(40px, 4.5vw, 56px)',
+        fontSize: 'clamp(44px, 4.8vw, 64px)',
         fontWeight: 400,
-        letterSpacing: '-0.03em',
-        lineHeight: 1.05,
+        letterSpacing: '-0.035em',
+        lineHeight: 1.04,
         color: '#ffffff',
         marginBottom: 10,
         fontVariantNumeric: 'tabular-nums',
@@ -78,8 +78,8 @@ export const ReviewsSection: React.FC = () => {
             <div
               className="pf-media-frame"
               style={{
-                aspectRatio: '16 / 12',
-                maxHeight: 430,
+                aspectRatio: '16 / 11.4',
+                maxHeight: 480,
                 width: '100%',
               }}
             >
@@ -153,7 +153,7 @@ export const ReviewsSection: React.FC = () => {
                       key={`${dup}-${review.name}-${idx}`}
                       className="pf-card"
                       style={{
-                        width: 390,
+                        width: 420,
                         flexShrink: 0,
                         padding: 28,
                         display: 'flex',

@@ -86,8 +86,8 @@ export const AboutSection: React.FC = () => {
             <div
               className="pf-media-frame"
               style={{
-                aspectRatio: '4 / 4.4',
-                maxHeight: 560,
+                aspectRatio: '1 / 1.04',
+                maxHeight: 640,
                 width: '100%',
               }}
             >

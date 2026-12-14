@@ -52,9 +52,9 @@ export const FooterCta: React.FC = () => {
               <h2
                 className="pf-h2"
                 style={{
-                  fontSize: 'clamp(32px, 4.4vw, 54px)',
-                  lineHeight: 1.12,
-                  marginBottom: 28,
+                  fontSize: 'clamp(36px, 4.6vw, 60px)',
+                  lineHeight: 1.1,
+                  marginBottom: 30,
                 }}
               >
                 Curious about what we can create together? Let&apos;s bring something

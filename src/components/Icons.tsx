@@ -132,9 +132,9 @@ export const BrandLogoItem: React.FC<{ logo: BrandLogo }> = ({ logo }) => {
       height={logo.height}
       onError={() => setFailed(true)}
       style={{
-        height: 22,
+        height: 27,
         width: 'auto',
-        opacity: 0.72,
+        opacity: 0.76,
         filter: 'brightness(0) invert(1)',
         objectFit: 'contain',
       }}

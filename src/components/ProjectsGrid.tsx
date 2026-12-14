@@ -5,7 +5,7 @@ import { Reveal } from './Reveal';
 
 export const ProjectsGrid: React.FC = () => {
   return (
-    <section id="projects" className="pf-section" style={{ paddingTop: 48 }}>
+    <section id="projects" className="pf-section" style={{ paddingTop: 28 }}>
       <div className="pf-container">
         <div className="pf-projects-grid">
           {PORTFOLIO_GRID.map((item, idx) => {

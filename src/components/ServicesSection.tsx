@@ -80,9 +80,9 @@ export const ServicesSection: React.FC = () => {
     <section id="services" className="pf-section">
       <div className="pf-container">
         {/* Top 2-Column Row (Exact match to official Services screenshot) */}
-        <div className="pf-split" style={{ alignItems: 'center', marginBottom: 42 }}>
+        <div className="pf-split-services" style={{ marginBottom: 42 }}>
           <Reveal>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <div className="pf-badge">
                 <TargetBadgeIcon />
                 <span>Design services</span>
@@ -96,7 +96,7 @@ export const ServicesSection: React.FC = () => {
               </p>
 
               {/* 5 Skill Pills */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 4 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 9, marginTop: 2 }}>
                 {SERVICE_TAGS.map((tag) => (
                   <span key={tag} className="pf-chip">
                     {tag}
@@ -126,8 +126,8 @@ export const ServicesSection: React.FC = () => {
             <div
               className="pf-media-frame"
               style={{
-                aspectRatio: '16 / 12.2',
-                maxHeight: 430,
+                aspectRatio: '16 / 11.4',
+                maxHeight: 490,
                 width: '100%',
               }}
             >
