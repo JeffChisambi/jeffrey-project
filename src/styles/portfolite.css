@@ -556,36 +556,27 @@ img {
   );
 }
 
-.pf-mouse-icon {
-  width: 19px;
-  height: 29px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.76);
-  display: flex;
+.pf-scroll-chevron {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding-top: 5px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s ease, transform 0.25s ease;
+  animation: pfChevronBounce 2s ease-in-out infinite;
 }
 
-.pf-mouse-wheel {
-  width: 2px;
-  height: 5.5px;
-  border-radius: 99px;
-  background: #ffffff;
-  animation: pfMouseWheel 1.9s ease-in-out infinite;
+.pf-scroll-chevron:hover {
+  color: #ffffff;
 }
 
-@keyframes pfMouseWheel {
-  0% {
-    opacity: 1;
+@keyframes pfChevronBounce {
+  0%, 100% {
     transform: translateY(0);
+    opacity: 0.78;
   }
-  70% {
-    opacity: 0.25;
-    transform: translateY(7px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(9px);
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
   }
 }
 

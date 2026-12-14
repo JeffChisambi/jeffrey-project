@@ -72,6 +72,20 @@ export const ArrowUpRightIcon: React.FC<{ size?: number }> = ({ size = 14 }) => 
   </svg>
 );
 
+export const ScrollDownChevronIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 1024 1024"
+    fill="currentColor"
+    style={{ verticalAlign: 'middle', overflow: 'hidden', display: 'block' }}
+    aria-hidden="true"
+  >
+    <path d="M804.864 324.864a38.336 38.336 0 1 1 54.272 54.272l-320 320a38.336 38.336 0 0 1-54.272 0l-320-320a38.336 38.336 0 1 1 54.272-54.272L512 617.728l292.864-292.864z" />
+  </svg>
+);
+
 export const BrandLogoItem: React.FC<{ logo: BrandLogo }> = ({ logo }) => {
   return (
     <img

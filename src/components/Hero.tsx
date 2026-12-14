@@ -1,7 +1,7 @@
 import React from 'react';
 import { BRAND_LOGOS, LINKS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
-import { BrandLogoItem } from './Icons';
+import { BrandLogoItem, ScrollDownChevronIcon } from './Icons';
 
 const LINE_1 = ['Branding', 'that', 'you'];
 const LINE_2 = ['need', 'Indeed'];
@@ -93,8 +93,12 @@ export const Hero: React.FC = () => {
       >
         <span>Scroll down</span>
         <span className="pf-scroll-line" />
-        <a href="#projects" aria-label="Scroll down to see projects" className="pf-mouse-icon">
-          <span className="pf-mouse-wheel" />
+        <a
+          href="#projects"
+          aria-label="Scroll down to see projects"
+          className="pf-scroll-chevron"
+        >
+          <ScrollDownChevronIcon size={20} />
         </a>
         <span className="pf-scroll-line" />
         <span>to see projects</span>
