@@ -638,6 +638,97 @@ img {
   animation: pfOrbSpin 0.65s var(--ease-framer);
 }
 
+.pf-orb-btn.is-sparkling {
+  filter:
+    drop-shadow(0 0 26px rgba(255, 255, 255, 0.42))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.28))
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+  animation: pfOrbJoy 1.35s ease-in-out infinite;
+}
+
+@keyframes pfOrbJoy {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.045);
+  }
+}
+
+.pf-orb-mouth {
+  opacity: 0;
+  transition: opacity 0.22s var(--ease-framer);
+  will-change: transform, opacity;
+}
+
+.pf-orb-mouth.is-visible {
+  opacity: 1;
+}
+
+/* Twinkling monochrome 4-point sparkles around the orb */
+.pf-orb-sparkles {
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+}
+
+.pf-orb-spark {
+  position: absolute;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  animation: pfSparkleTwinkle 1.15s ease-in-out infinite;
+}
+
+.pf-orb-spark-1 {
+  width: 17px;
+  height: 17px;
+  top: 2px;
+  right: 4px;
+  animation-delay: 0s;
+}
+
+.pf-orb-spark-2 {
+  width: 12px;
+  height: 12px;
+  top: 12px;
+  left: 2px;
+  animation-delay: 0.22s;
+}
+
+.pf-orb-spark-3 {
+  width: 15px;
+  height: 15px;
+  bottom: 8px;
+  right: 0;
+  animation-delay: 0.44s;
+}
+
+.pf-orb-spark-4 {
+  width: 11px;
+  height: 11px;
+  bottom: 12px;
+  left: 6px;
+  animation-delay: 0.66s;
+}
+
+.pf-orb-spark-5 {
+  width: 10px;
+  height: 10px;
+  top: -3px;
+  left: 46%;
+  animation-delay: 0.34s;
+}
+
+@keyframes pfSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(22deg);
+  }
+}
+
 @keyframes pfOrbBoop {
   0% {
     transform: scale(1, 1);

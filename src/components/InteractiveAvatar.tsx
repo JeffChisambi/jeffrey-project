@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { LINKS } from '../data/content';
 
-type Mood = 'neutral' | 'happy' | 'curious' | 'surprised' | 'sleepy' | 'wink' | 'starry';
+type Mood = 'neutral' | 'happy' | 'excited' | 'curious' | 'surprised' | 'sleepy' | 'wink' | 'starry';
 
 interface QuickTip {
   text: string;
@@ -28,9 +28,9 @@ const SPHERE_CY = 60;
 const SPHERE_R = 54;
 const EYE_BASE_SEP = 0.28; // radians from center meridian
 
-function projectEye(yaw: number, pitch: number, side: -1 | 1) {
-  const theta = yaw + side * EYE_BASE_SEP;
-  const phi = pitch;
+function projectFeature(yaw: number, pitch: number, offsetTheta: number, offsetPhi = 0) {
+  const theta = yaw + offsetTheta;
+  const phi = pitch + offsetPhi;
   const nx = Math.sin(theta) * Math.cos(phi);
   const ny = Math.sin(phi);
   const sx = SPHERE_CX + nx * SPHERE_R * 0.92;
@@ -41,10 +41,22 @@ function projectEye(yaw: number, pitch: number, side: -1 | 1) {
   return { sx, sy, scaleX, scaleY, tiltDeg };
 }
 
+function isBookOrDiscussCta(el: HTMLElement | null): boolean {
+  if (!el) return false;
+  const interactive = el.closest('a, button') as HTMLAnchorElement | HTMLButtonElement | null;
+  if (!interactive) return false;
+  if (interactive instanceof HTMLAnchorElement && interactive.href === LINKS.bookCall) {
+    return true;
+  }
+  const text = (interactive.textContent || '').trim();
+  return /book\s+(a\s+)?(free\s+)?(call|consultation)|let['’]?s\s+discuss/i.test(text);
+}
+
 export const InteractiveAvatar: React.FC = () => {
   const anchorRef = useRef<HTMLDivElement>(null);
   const leftEyeRef = useRef<SVGGElement>(null);
   const rightEyeRef = useRef<SVGGElement>(null);
+  const mouthRef = useRef<SVGGElement>(null);
   const lightGradRef = useRef<SVGRadialGradientElement>(null);
   const orbBodyRef = useRef<HTMLButtonElement>(null);
 
@@ -133,6 +145,10 @@ export const InteractiveAvatar: React.FC = () => {
     let contextMood: Mood = 'neutral';
 
     const syncMood = () => {
+      if (contextMood === 'excited') {
+        setActiveMood('excited');
+        return;
+      }
       if (moodOverrideRef.current) {
         setActiveMood(moodOverrideRef.current);
         return;
@@ -149,8 +165,9 @@ export const InteractiveAvatar: React.FC = () => {
     };
 
     const applyProjection = (yaw: number, pitch: number) => {
-      const l = projectEye(yaw, pitch, -1);
-      const r = projectEye(yaw, pitch, 1);
+      const l = projectFeature(yaw, pitch, -EYE_BASE_SEP);
+      const r = projectFeature(yaw, pitch, EYE_BASE_SEP);
+      const m = projectFeature(yaw, pitch, 0, 0.34);
 
       if (leftEyeRef.current) {
         leftEyeRef.current.setAttribute(
@@ -162,6 +179,12 @@ export const InteractiveAvatar: React.FC = () => {
         rightEyeRef.current.setAttribute(
           'transform',
           `translate(${r.sx.toFixed(2)} ${r.sy.toFixed(2)}) rotate(${r.tiltDeg.toFixed(2)}) scale(${r.scaleX.toFixed(3)} ${r.scaleY.toFixed(3)})`
+        );
+      }
+      if (mouthRef.current) {
+        mouthRef.current.setAttribute(
+          'transform',
+          `translate(${m.sx.toFixed(2)} ${m.sy.toFixed(2)}) rotate(${m.tiltDeg.toFixed(2)}) scale(${m.scaleX.toFixed(3)} ${m.scaleY.toFixed(3)})`
         );
       }
       // Subtle dynamic 3D studio light highlight shifting with head gaze
@@ -242,6 +265,20 @@ export const InteractiveAvatar: React.FC = () => {
         scheduleTick();
       }
 
+      // Context-aware reactions when hovering Book a Call / Let's Discuss Your Project
+      const elTarget = e.target as HTMLElement | null;
+      if (isBookOrDiscussCta(elTarget)) {
+        if (contextMood !== 'excited') {
+          contextMood = 'excited';
+          syncMood();
+        }
+        return;
+      }
+      if (contextMood === 'excited') {
+        contextMood = 'neutral';
+        syncMood();
+      }
+
       // Fast cursor whip -> brief surprised O-eyes reaction
       const now = performance.now();
       const dt = Math.max(8, now - lastMouseT);
@@ -261,8 +298,7 @@ export const InteractiveAvatar: React.FC = () => {
         return;
       }
 
-      // Context-aware reactions when hovering CTAs or case study tiles
-      const elTarget = e.target as HTMLElement | null;
+      // Context-aware reactions when hovering other CTAs or case study tiles
       if (elTarget && !moodOverrideRef.current && !hoveredOrbRef.current) {
         if (elTarget.closest('.pf-btn')) {
           if (contextMood !== 'happy') {
@@ -382,6 +418,7 @@ export const InteractiveAvatar: React.FC = () => {
 
     switch (activeMood) {
       case 'happy':
+      case 'excited':
         // Cute curved happy pill arcs (^ ^)
         return (
           <path
@@ -431,6 +468,7 @@ export const InteractiveAvatar: React.FC = () => {
   };
 
   const currentQuip = CLICK_QUIPS[quipIdx];
+  const isSparkling = activeMood === 'excited';
 
   return (
     <div ref={anchorRef} className="pf-desktop-avatar">
@@ -438,7 +476,7 @@ export const InteractiveAvatar: React.FC = () => {
         <button
           ref={orbBodyRef}
           type="button"
-          className={`pf-orb-btn${isBooped ? ' is-booped' : ''}${isSpinning ? ' is-spinning' : ''}${isOrbHovered || menuOpen ? ' is-active' : ''}`}
+          className={`pf-orb-btn${isBooped ? ' is-booped' : ''}${isSpinning ? ' is-spinning' : ''}${isSparkling ? ' is-sparkling' : ''}${isOrbHovered || menuOpen ? ' is-active' : ''}`}
           aria-label="Interactive companion avatar — click for quick actions and expressions"
           aria-expanded={menuOpen}
           onClick={handleOrbClick}
@@ -485,7 +523,7 @@ export const InteractiveAvatar: React.FC = () => {
             <circle cx={SPHERE_CX} cy={SPHERE_CY} r={SPHERE_R} fill="url(#pfOrbSurface)" />
             <circle cx={SPHERE_CX} cy={SPHERE_CY} r={SPHERE_R} fill="url(#pfOrbRim)" />
 
-            {/* 3D spherically-projected expressive pill eyes */}
+            {/* 3D spherically-projected expressive pill eyes + joyful smile */}
             <g clipPath="url(#pfOrbClip)">
               <g ref={leftEyeRef} className="pf-orb-eye">
                 {renderEyeShape(-1)}
@@ -493,8 +531,41 @@ export const InteractiveAvatar: React.FC = () => {
               <g ref={rightEyeRef} className="pf-orb-eye">
                 {renderEyeShape(1)}
               </g>
+              <g
+                ref={mouthRef}
+                className={`pf-orb-mouth${isSparkling ? ' is-visible' : ''}`}
+              >
+                <path
+                  d="M -9.5 -1 C -5.5 7.5, 5.5 7.5, 9.5 -1"
+                  fill="none"
+                  stroke="#050505"
+                  strokeWidth="4.4"
+                  strokeLinecap="round"
+                />
+              </g>
             </g>
           </svg>
+
+          {/* Twinkling 4-point sparkles when hovering Book a Call / Let's Discuss Your Project */}
+          {isSparkling && (
+            <div className="pf-orb-sparkles" aria-hidden="true">
+              <svg className="pf-orb-spark pf-orb-spark-1" viewBox="0 0 24 24">
+                <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" fill="#ffffff" />
+              </svg>
+              <svg className="pf-orb-spark pf-orb-spark-2" viewBox="0 0 24 24">
+                <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" fill="#ffffff" />
+              </svg>
+              <svg className="pf-orb-spark pf-orb-spark-3" viewBox="0 0 24 24">
+                <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" fill="#ffffff" />
+              </svg>
+              <svg className="pf-orb-spark pf-orb-spark-4" viewBox="0 0 24 24">
+                <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" fill="#ffffff" />
+              </svg>
+              <svg className="pf-orb-spark pf-orb-spark-5" viewBox="0 0 24 24">
+                <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6Z" fill="#ffffff" />
+              </svg>
+            </div>
+          )}
         </button>
 
         {/* Sleepy floating Zzz indicator when idle */}
