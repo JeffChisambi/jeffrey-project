@@ -3,6 +3,7 @@ import { AboutSection } from './components/AboutSection';
 import { FaqSection } from './components/FaqSection';
 import { FooterCta } from './components/FooterCta';
 import { Hero } from './components/Hero';
+import { InteractiveAvatar } from './components/InteractiveAvatar';
 import { Navbar } from './components/Navbar';
 import { ProcessSection } from './components/ProcessSection';
 import { ProjectsGrid } from './components/ProjectsGrid';

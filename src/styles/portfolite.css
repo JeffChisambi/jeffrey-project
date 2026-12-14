@@ -585,10 +585,10 @@ img {
    ============================================================ */
 .pf-desktop-avatar {
   display: none;
-  position: absolute;
+  position: fixed;
   top: 86px;
   left: max(28px, calc((100vw - var(--container-max)) / 2 + 44px));
-  z-index: 20;
+  z-index: 45;
   background: transparent;
   user-select: none;
   -webkit-user-select: none;

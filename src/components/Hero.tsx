@@ -2,7 +2,6 @@ import React from 'react';
 import { BRAND_LOGOS, LINKS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
 import { BrandLogoItem, ScrollDownChevronIcon } from './Icons';
-import { InteractiveAvatar } from './InteractiveAvatar';
 
 const HERO_WORDS = [
   'Software',
@@ -22,9 +21,6 @@ export const Hero: React.FC = () => {
       <div className="pf-hero-shader-wrap">
         <HeroVideo />
       </div>
-
-      {/* Desktop-only top-left interactive eye-tracking avatar (no background, fixed anchor) */}
-      <InteractiveAvatar />
 
       {/* Main Centered Hero Stack */}
       <div className="pf-hero-content">
