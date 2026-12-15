@@ -1,0 +1,18 @@
+# Ensure proper MIME types for ES modules and media assets on Hostinger (LiteSpeed / Apache)
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType image/png .png
+  AddType image/svg+xml .svg
+  AddType video/mp4 .mp4
+  AddType audio/mpeg .mp3
+</IfModule>
+
+# Clean SPA fallback without hijacking real files or directories
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
