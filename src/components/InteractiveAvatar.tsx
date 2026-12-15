@@ -15,6 +15,31 @@ type Mood =
 
 type OrbSkin = 'pearl' | 'obsidian' | 'chrome';
 
+type OrbVoiceKey =
+  | 'soundOn'
+  | 'bookCall'
+  | 'contactOpen'
+  | 'contactSent'
+  | 'noDomain'
+  | 'pet'
+  | 'dizzy'
+  | 'burst'
+  | 'welcomeBack'
+  | 'hey';
+
+const ORB_VOICES: Record<OrbVoiceKey, string> = {
+  soundOn: '/orb-voices/sound-on.mp3',
+  bookCall: '/orb-voices/book-call.mp3',
+  contactOpen: '/orb-voices/contact-open.mp3',
+  contactSent: '/orb-voices/contact-sent.mp3',
+  noDomain: '/orb-voices/no-domain.mp3',
+  pet: '/orb-voices/pet.mp3',
+  dizzy: '/orb-voices/dizzy.mp3',
+  burst: '/orb-voices/burst.mp3',
+  welcomeBack: '/orb-voices/welcome-back.mp3',
+  hey: '/orb-voices/hey.mp3',
+};
+
 interface QuickTip {
   text: string;
   mood: Mood;
@@ -156,6 +181,9 @@ export const InteractiveAvatar: React.FC = () => {
   const lightGradRef = useRef<SVGRadialGradientElement>(null);
   const orbBodyRef = useRef<HTMLButtonElement>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
+  const voiceAudioRef = useRef<HTMLAudioElement | null>(null);
+  const voiceCacheRef = useRef<Partial<Record<OrbVoiceKey, HTMLAudioElement>>>({});
+  const voiceCooldownRef = useRef<Partial<Record<OrbVoiceKey, number>>>({});
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
@@ -178,6 +206,7 @@ export const InteractiveAvatar: React.FC = () => {
   const [isBooped, setIsBooped] = useState(false);
   const [isOrbHovered, setIsOrbHovered] = useState(false);
   const [isCharging, setIsCharging] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
   const [rippleKey, setRippleKey] = useState(0);
 
@@ -202,9 +231,77 @@ export const InteractiveAvatar: React.FC = () => {
 
   const emailAddress = LINKS.email.replace(/^mailto:/i, '');
 
+  const stopVoice = useCallback(() => {
+    const active = voiceAudioRef.current;
+    if (active) {
+      active.pause();
+      active.currentTime = 0;
+      voiceAudioRef.current = null;
+    }
+    setIsSpeaking(false);
+  }, []);
+
+  const speakVoice = useCallback(
+    (key: OrbVoiceKey, opts?: { force?: boolean; cooldownMs?: number }) => {
+      if (!opts?.force && !soundOnRef.current) return;
+      const now = Date.now();
+      const cooldown = opts?.cooldownMs ?? 1200;
+      const last = voiceCooldownRef.current[key] ?? 0;
+      if (now - last < cooldown) return;
+      voiceCooldownRef.current[key] = now;
+
+      // Stop any currently speaking clip cleanly so lines never overlap
+      if (voiceAudioRef.current) {
+        voiceAudioRef.current.pause();
+        voiceAudioRef.current.currentTime = 0;
+      }
+
+      let audio = voiceCacheRef.current[key];
+      if (!audio) {
+        audio = new Audio(ORB_VOICES[key]);
+        audio.preload = 'auto';
+        audio.volume = 0.92;
+        voiceCacheRef.current[key] = audio;
+      }
+
+      audio.currentTime = 0;
+      audio.onplay = () => setIsSpeaking(true);
+      audio.onended = () => {
+        if (voiceAudioRef.current === audio) {
+          voiceAudioRef.current = null;
+          setIsSpeaking(false);
+        }
+      };
+      audio.onpause = () => {
+        if (voiceAudioRef.current === audio) {
+          setIsSpeaking(false);
+        }
+      };
+      audio.onerror = () => {
+        if (voiceAudioRef.current === audio) {
+          voiceAudioRef.current = null;
+          setIsSpeaking(false);
+        }
+      };
+
+      voiceAudioRef.current = audio;
+      void audio.play().catch(() => {
+        setIsSpeaking(false);
+      });
+    },
+    []
+  );
+
   useEffect(() => {
     soundOnRef.current = soundOn;
-  }, [soundOn]);
+    if (!soundOn) stopVoice();
+  }, [soundOn, stopVoice]);
+
+  useEffect(() => {
+    return () => {
+      stopVoice();
+    };
+  }, [stopVoice]);
 
   useEffect(() => {
     moodOverrideRef.current = pinnedMood;
@@ -251,9 +348,6 @@ export const InteractiveAvatar: React.FC = () => {
 
   // Feature 1 & 2: Scroll Progress Ring + Section-Aware Live Whispers
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
-    if (!desktopQuery.matches) return;
-
     const updateProgress = () => {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? Math.max(0, Math.min(1, window.scrollY / docH)) : 0;
@@ -308,25 +402,20 @@ export const InteractiveAvatar: React.FC = () => {
 
   // Feature 9: Tab Return "Welcome Back!" Reaction
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
-    if (!desktopQuery.matches) return;
-
     const onVisibility = () => {
       if (document.visibilityState === 'visible') {
         triggerBoop();
         flashMood('wink', 1600);
         showWhisper('Welcome back!', 2200);
+        speakVoice('welcomeBack', { cooldownMs: 8000 });
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [flashMood, showWhisper, triggerBoop]);
+  }, [flashMood, showWhisper, speakVoice, triggerBoop]);
 
   // Feature 11 & 12: Global Click Ripple Glance + Secret "hey" Typing Easter Egg
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
-    if (!desktopQuery.matches) return;
-
     const onGlobalClick = (e: MouseEvent) => {
       if (anchorRef.current && anchorRef.current.contains(e.target as Node)) return;
       setRippleKey((k) => k + 1);
@@ -344,7 +433,7 @@ export const InteractiveAvatar: React.FC = () => {
           triggerBoop();
           flashMood('excited', 2500);
           showWhisper('Hey there! Let’s build something bold.', 3000);
-          if (soundOnRef.current) playOrbTone(audioCtxRef, 'sparkle');
+          speakVoice('hey', { cooldownMs: 2500 });
         }
       }
     };
@@ -357,7 +446,11 @@ export const InteractiveAvatar: React.FC = () => {
       triggerBoop();
       flashMood(detail.mood || 'curious', ms);
       showWhisper(detail.message, ms);
-      if (soundOnRef.current) playOrbTone(audioCtxRef, 'boop');
+      if (/domain/i.test(detail.message)) {
+        speakVoice('noDomain', { cooldownMs: 2200 });
+      } else if (soundOnRef.current) {
+        playOrbTone(audioCtxRef, 'boop');
+      }
     };
 
     const onOrbContact = () => {
@@ -366,7 +459,7 @@ export const InteractiveAvatar: React.FC = () => {
       setMenuOpen(true);
       triggerBoop();
       flashMood('happy', 3000);
-      if (soundOnRef.current) playOrbTone(audioCtxRef, 'sparkle');
+      speakVoice('contactOpen', { cooldownMs: 3000 });
     };
 
     window.addEventListener('click', onGlobalClick, { passive: true });
@@ -379,13 +472,12 @@ export const InteractiveAvatar: React.FC = () => {
       window.removeEventListener('pf:orb-whisper', onOrbWhisper);
       window.removeEventListener('pf:orb-contact', onOrbContact);
     };
-  }, [flashMood, showWhisper, triggerBoop]);
+  }, [flashMood, showWhisper, speakVoice, triggerBoop]);
 
   // Autonomous organic blinking (single & occasional double blink)
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktopQuery.matches || reducedMotion.matches) return;
+    if (reducedMotion.matches) return;
 
     let unmounted = false;
 
@@ -418,11 +510,10 @@ export const InteractiveAvatar: React.FC = () => {
     };
   }, []);
 
-  // Main 3D spherical spring-physics gaze + CTA sparkle + Dizzy Orbit + velocity + scroll
+  // Main 3D spherical spring-physics gaze + CTA sparkle + Dizzy Orbit + velocity + scroll + touch gaze
   useEffect(() => {
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!desktopQuery.matches || reducedMotion.matches) return;
+    if (reducedMotion.matches) return;
 
     const target = { yaw: 0.26, pitch: -0.14 };
     const current = { yaw: 0.26, pitch: -0.14 };
@@ -539,7 +630,6 @@ export const InteractiveAvatar: React.FC = () => {
     };
 
     const onMouseMove = (e: MouseEvent) => {
-      if (!desktopQuery.matches) return;
       const el = orbBodyRef.current || anchorRef.current;
       if (!el) return;
 
@@ -573,7 +663,7 @@ export const InteractiveAvatar: React.FC = () => {
             orbit.accum = 0;
             flashMood('dizzy', 2400);
             showWhisper('Whoa... getting dizzy!', 2200);
-            if (soundOnRef.current) playOrbTone(audioCtxRef, 'dizzy');
+            speakVoice('dizzy', { cooldownMs: 3200 });
           }
         } else {
           orbit.accum = 0;
@@ -592,7 +682,7 @@ export const InteractiveAvatar: React.FC = () => {
         if (contextMood !== 'excited') {
           contextMood = 'excited';
           syncMood();
-          if (soundOnRef.current) playOrbTone(audioCtxRef, 'sparkle');
+          speakVoice('bookCall', { cooldownMs: 6500 });
         }
         return;
       }
@@ -655,20 +745,44 @@ export const InteractiveAvatar: React.FC = () => {
       }
     };
 
+    const onTouchLook = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      const el = orbBodyRef.current || anchorRef.current;
+      if (!el) return;
+      resetIdleTimer();
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const dx = touch.clientX - cx;
+      const dy = touch.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.5) {
+        const reach = Math.tanh(dist / 240);
+        target.yaw = (dx / dist) * 0.54 * reach;
+        target.pitch = (dy / dist) * 0.42 * reach;
+        scheduleTick();
+      }
+    };
+
     resetIdleTimer();
     window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('touchstart', onTouchLook, { passive: true });
+    window.addEventListener('touchmove', onTouchLook, { passive: true });
     document.documentElement.addEventListener('mouseleave', onMouseLeave);
     window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('touchstart', onTouchLook);
+      window.removeEventListener('touchmove', onTouchLook);
       document.documentElement.removeEventListener('mouseleave', onMouseLeave);
       window.removeEventListener('scroll', onScroll);
       window.clearTimeout(idleTimerRef.current);
       window.clearTimeout(surpriseTimerRef.current);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [flashMood, showWhisper]);
+  }, [flashMood, showWhisper, speakVoice]);
 
   // Dismiss quick-action glass bubble on outside click or Escape
   useEffect(() => {
@@ -709,7 +823,7 @@ export const InteractiveAvatar: React.FC = () => {
           pet.flips = 0;
           flashMood('bliss', 2200);
           showWhisper('Hehe, that tickles!', 2000);
-          if (soundOnRef.current) playOrbTone(audioCtxRef, 'pet');
+          speakVoice('pet', { cooldownMs: 2800 });
         }
       }
       pet.dir = dir;
@@ -736,7 +850,7 @@ export const InteractiveAvatar: React.FC = () => {
       triggerBoop();
       flashMood('starry', 2400);
       showWhisper('Powered up ✦', 2000);
-      if (soundOnRef.current) playOrbTone(audioCtxRef, 'burst');
+      speakVoice('burst', { cooldownMs: 2500 });
     }
   };
 
@@ -761,7 +875,7 @@ export const InteractiveAvatar: React.FC = () => {
   const handleOrbDoubleClick = () => {
     setIsSpinning(true);
     setPinnedMood('wink');
-    if (soundOnRef.current) playOrbTone(audioCtxRef, 'sparkle');
+    speakVoice('hey', { cooldownMs: 2500 });
     window.clearTimeout(spinTimerRef.current);
     spinTimerRef.current = window.setTimeout(() => {
       setIsSpinning(false);
@@ -885,7 +999,7 @@ export const InteractiveAvatar: React.FC = () => {
   };
 
   const isSparkling = activeMood === 'excited';
-  const showSmile = activeMood === 'excited' || activeMood === 'bliss';
+  const showSmile = activeMood === 'excited' || activeMood === 'bliss' || isSpeaking;
   const dashOffset = RING_CIRC * (1 - scrollPct);
 
   const skinStops =
@@ -906,6 +1020,7 @@ export const InteractiveAvatar: React.FC = () => {
             isBooped ? 'is-booped' : '',
             isSpinning ? 'is-spinning' : '',
             isSparkling ? 'is-sparkling' : '',
+            isSpeaking ? 'is-speaking' : '',
             activeMood === 'dizzy' ? 'is-dizzy' : '',
             activeMood === 'bliss' ? 'is-bliss' : '',
             isCharging ? 'is-charging' : '',
@@ -922,6 +1037,12 @@ export const InteractiveAvatar: React.FC = () => {
           onMouseMove={handleOrbPointerMove}
           onMouseDown={handleOrbMouseDown}
           onMouseUp={handleOrbMouseUp}
+          onTouchStart={handleOrbMouseDown}
+          onTouchEnd={handleOrbMouseUp}
+          onTouchCancel={() => {
+            window.clearTimeout(chargeTimerRef.current);
+            setIsCharging(false);
+          }}
         >
           {/* Global click pulse ripple ring */}
           {rippleKey > 0 && <span key={rippleKey} className="pf-orb-ripple" aria-hidden="true" />}
@@ -1010,18 +1131,39 @@ export const InteractiveAvatar: React.FC = () => {
               </g>
               <g
                 ref={mouthRef}
-                className={`pf-orb-mouth${showSmile ? ' is-visible' : ''}`}
+                className={`pf-orb-mouth${showSmile ? ' is-visible' : ''}${isSpeaking ? ' is-talking' : ''}`}
               >
-                <path
-                  d="M -9 -1 C -5 7, 5 7, 9 -1"
-                  fill="none"
-                  stroke={featureColor}
-                  strokeWidth="4.2"
-                  strokeLinecap="round"
-                />
+                {isSpeaking && activeMood !== 'excited' && activeMood !== 'bliss' ? (
+                  <ellipse
+                    cx="0"
+                    cy="2"
+                    rx="6.2"
+                    ry="4.2"
+                    fill={featureColor}
+                    className="pf-orb-talk-oval"
+                  />
+                ) : (
+                  <path
+                    d="M -9 -1 C -5 7, 5 7, 9 -1"
+                    fill="none"
+                    stroke={featureColor}
+                    strokeWidth="4.2"
+                    strokeLinecap="round"
+                  />
+                )}
               </g>
             </g>
           </svg>
+
+          {/* Siri-like monochrome voice wave indicator while speaking */}
+          {isSpeaking && (
+            <span className="pf-orb-voice-wave" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
 
           {/* Twinkling 4-point sparkles on Book a Call / Let's Discuss Your Project */}
           {isSparkling && (
@@ -1102,7 +1244,7 @@ export const InteractiveAvatar: React.FC = () => {
                   );
                   window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
                   setContactSent(true);
-                  if (soundOn) playOrbTone(audioCtxRef, 'sparkle');
+                  speakVoice('contactSent', { cooldownMs: 2000 });
                 }}
               >
                 <input
@@ -1180,10 +1322,14 @@ export const InteractiveAvatar: React.FC = () => {
                     onClick={() => {
                       const next = !soundOn;
                       setSoundOn(next);
-                      if (next) playOrbTone(audioCtxRef, 'sparkle');
+                      if (next) {
+                        speakVoice('soundOn', { force: true, cooldownMs: 400 });
+                      } else {
+                        stopVoice();
+                      }
                     }}
                   >
-                    {soundOn ? 'Sound On' : 'Sound Off'}
+                    {soundOn ? (isSpeaking ? 'Speaking…' : 'Voice On') : 'Voice Off'}
                   </button>
                 </div>
                 <div className="pf-orb-moods" role="group" aria-label="Orb finish">
@@ -1232,7 +1378,10 @@ export const InteractiveAvatar: React.FC = () => {
                   <button
                     type="button"
                     className="pf-orb-action-link pf-orb-action-primary"
-                    onClick={() => setContactOpen(true)}
+                    onClick={() => {
+                      setContactOpen(true);
+                      speakVoice('contactOpen', { cooldownMs: 3000 });
+                    }}
                   >
                     Message ✉
                   </button>

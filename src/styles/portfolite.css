@@ -581,10 +581,10 @@ img {
 }
 
 /* ============================================================
-   DESKTOP-ONLY TOP-LEFT 3D SPHERICAL ORB COMPANION
+   FIXED TOP-LEFT 3D SPHERICAL ORB COMPANION (DESKTOP & MOBILE)
    ============================================================ */
 .pf-desktop-avatar {
-  display: none;
+  display: block;
   position: fixed;
   top: 86px;
   left: max(28px, calc((100vw - var(--container-max)) / 2 + 44px));
@@ -592,12 +592,6 @@ img {
   background: transparent;
   user-select: none;
   -webkit-user-select: none;
-}
-
-@media (min-width: 1024px) {
-  .pf-desktop-avatar {
-    display: block;
-  }
 }
 
 .pf-orb-wrap {
@@ -661,6 +655,73 @@ img {
     drop-shadow(0 0 30px rgba(255, 255, 255, 0.58))
     drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
   animation: pfOrbCharge 0.14s linear infinite;
+}
+
+/* Siri-like luminous aura & live talking animation while speaking */
+.pf-orb-btn.is-speaking {
+  filter:
+    drop-shadow(0 0 24px rgba(255, 255, 255, 0.44))
+    drop-shadow(0 0 8px rgba(255, 255, 255, 0.3))
+    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
+}
+
+.pf-orb-talk-oval {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfOrbTalk 0.24s ease-in-out infinite alternate;
+}
+
+@keyframes pfOrbTalk {
+  0% {
+    transform: scaleY(0.38) scaleX(1.1);
+  }
+  100% {
+    transform: scaleY(1.12) scaleX(0.92);
+  }
+}
+
+.pf-orb-voice-wave {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.pf-orb-voice-wave span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+  animation: pfVoiceBar 0.52s ease-in-out infinite alternate;
+}
+
+.pf-orb-voice-wave span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.pf-orb-voice-wave span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.pf-orb-voice-wave span:nth-child(4) {
+  animation-delay: 0.08s;
+}
+
+@keyframes pfVoiceBar {
+  0% {
+    height: 3px;
+    opacity: 0.55;
+  }
+  100% {
+    height: 11px;
+    opacity: 1;
+  }
 }
 
 @keyframes pfOrbDizzy {
@@ -1208,6 +1269,45 @@ img {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  .pf-desktop-avatar {
+    top: 80px;
+    left: 20px;
+  }
+
+  .pf-orb-btn {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pf-desktop-avatar {
+    top: 76px;
+    left: 14px;
+  }
+
+  .pf-orb-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+  .pf-orb-popover {
+    top: calc(100% + 12px);
+    left: 0;
+    width: min(296px, calc(100vw - 28px));
+    max-height: calc(100svh - 160px);
+    overflow-y: auto;
+  }
+
+  .pf-orb-whisper {
+    max-width: calc(100vw - 98px);
+    white-space: normal;
+    line-height: 1.32;
+    border-radius: 14px;
+  }
 }
 
 .pf-hero-word {
