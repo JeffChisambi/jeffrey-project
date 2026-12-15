@@ -150,24 +150,43 @@ export const AboutSection: React.FC = () => {
             </div>
 
             <div ref={carouselRef} className="pf-carousel-scroll">
-              {RECENT_WORKS.map((work, idx) => (
-                <a
-                  key={work.id}
-                  href={work.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pf-project-tile pf-carousel-card"
-                  aria-label={`Recent work case study ${idx + 1}`}
-                >
-                  <img src={work.image} alt={work.alt} loading="lazy" />
-                  <div className="pf-project-overlay">
-                    <span className="pf-case-pill">
-                      <span>View Casestudy</span>
-                      <ArrowUpRightIcon size={14} />
-                    </span>
-                  </div>
-                </a>
-              ))}
+              {RECENT_WORKS.map((work, idx) => {
+                const isExternal = work.href.startsWith('http');
+                const isNoDomain = work.href === '#top';
+                return (
+                  <a
+                    key={work.id}
+                    href={work.href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    onClick={
+                      isNoDomain
+                        ? () => {
+                            window.dispatchEvent(
+                              new CustomEvent('pf:orb-whisper', {
+                                detail: {
+                                  message: 'I have no domain for this at the moment.',
+                                  mood: 'curious',
+                                  ms: 4200,
+                                },
+                              })
+                            );
+                          }
+                        : undefined
+                    }
+                    className="pf-project-tile pf-carousel-card"
+                    aria-label={`Recent work case study ${idx + 1}`}
+                  >
+                    <img src={work.image} alt={work.alt} loading="lazy" />
+                    <div className="pf-project-overlay">
+                      <span className="pf-case-pill">
+                        <span>View Casestudy</span>
+                        <ArrowUpRightIcon size={14} />
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </Reveal>

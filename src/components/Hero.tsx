@@ -1,5 +1,5 @@
 import React from 'react';
-import { BRAND_LOGOS, LINKS } from '../data/content';
+import { BRAND_LOGOS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
 import { BrandLogoItem, ScrollDownChevronIcon } from './Icons';
 
@@ -63,14 +63,13 @@ export const Hero: React.FC = () => {
             animationDelay: '560ms',
           }}
         >
-          <a
-            href={LINKS.getStarted}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             className="pf-btn pf-btn-primary pf-btn-hero"
+            onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
           >
             Get Started Now
-          </a>
+          </button>
           <a href="#projects" className="pf-btn pf-btn-secondary pf-btn-hero">
             See Projects
           </a>

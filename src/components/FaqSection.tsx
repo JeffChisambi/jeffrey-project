@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { FAQ_IMAGE, FAQ_ITEMS, FAQ_TAGS, LINKS } from '../data/content';
+import { FAQ_IMAGE, FAQ_ITEMS, FAQ_TAGS } from '../data/content';
 import { TargetBadgeIcon } from './Icons';
 import { Reveal } from './Reveal';
 
@@ -59,14 +59,13 @@ export const FaqSection: React.FC = () => {
                 <hr className="pf-divider" />
 
                 <div>
-                  <a
-                    href={LINKS.bookCall}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="pf-btn pf-btn-primary"
+                    onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
                   >
                     Book a Consultation
-                  </a>
+                  </button>
                 </div>
               </div>
             </Reveal>

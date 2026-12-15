@@ -1147,6 +1147,69 @@ img {
   color: #ffffff;
 }
 
+.pf-orb-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-orb-input,
+.pf-orb-textarea {
+  width: 100%;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pf-orb-input:focus,
+.pf-orb-textarea:focus {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pf-orb-textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.pf-orb-submit {
+  height: 34px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #050505;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.pf-orb-submit:hover {
+  opacity: 0.9;
+}
+
+.pf-orb-whatsapp {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.68);
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pf-orb-whatsapp a {
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .pf-hero-word {
   display: inline-block;
   opacity: 0;

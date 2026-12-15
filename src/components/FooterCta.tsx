@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dribbble, Instagram, Mail, Twitter } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { LINKS } from '../data/content';
 import { HeroVideo } from './HeroVideo';
 import { Reveal } from './Reveal';
@@ -60,45 +60,17 @@ export const FooterCta: React.FC = () => {
                 Let&apos;s Build Something Extraordinary.
               </h2>
 
-              <a
-                href={LINKS.bookCall}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className="pf-btn pf-btn-primary"
                 style={{ marginBottom: 34 }}
+                onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
               >
                 Book a Free Call
-              </a>
+              </button>
 
               {/* Social Icons */}
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <a
-                  href="https://x.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pf-social-btn"
-                  aria-label="X (Twitter)"
-                >
-                  <Twitter size={16} strokeWidth={1.6} />
-                </a>
-                <a
-                  href="https://instagram.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pf-social-btn"
-                  aria-label="Instagram"
-                >
-                  <Instagram size={16} strokeWidth={1.6} />
-                </a>
-                <a
-                  href="https://dribbble.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pf-social-btn"
-                  aria-label="Dribbble"
-                >
-                  <Dribbble size={16} strokeWidth={1.6} />
-                </a>
                 <a
                   href={LINKS.email}
                   className="pf-social-btn"

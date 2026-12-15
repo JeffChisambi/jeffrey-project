@@ -3,6 +3,8 @@ import caseStudy1Img from '../assets/case-study-1.jpg';
 import magengrimImg from '../assets/magengrim.png';
 import marketplaceImg from '../assets/marketplace.jpg';
 import servicesImg from '../assets/services.jpg';
+import princeImg from '../assets/testimonial-prince.jpg';
+import francisImg from '../assets/testimonial-francis.jpg';
 
 export const LINKS = {
   getStarted: 'https://framer.link/Z1h7gsj',
@@ -60,15 +62,7 @@ export const PORTFOLIO_GRID: GridProject[] = [
     id: 'proj-1',
     image: caseStudy1Img,
     href: 'https://investpine.online/',
-    alt: 'project img',
-    label: 'View Casestudy',
-    aspect: 'portrait',
-  },
-  {
-    id: 'proj-2',
-    image: 'https://framerusercontent.com/images/En1SV0rP485Zf5WOrpnHl3Nz658.png?width=960&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
+    alt: 'Pine case study',
     label: 'View Casestudy',
     aspect: 'portrait',
   },
@@ -82,26 +76,10 @@ export const PORTFOLIO_GRID: GridProject[] = [
     aspect: 'portrait',
   },
   {
-    id: 'proj-4',
-    image: 'https://framerusercontent.com/images/QqqmFNIdzb0HbOiMSHvqZXkwT7w.png?width=1200&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
-    label: 'View Casestudy',
-    aspect: 'square',
-  },
-  {
     id: 'proj-6',
     image: marketplaceImg,
-    href: LINKS.behance,
+    href: '#top',
     alt: 'Marketplace case study',
-    label: 'View Casestudy',
-    aspect: 'portrait',
-  },
-  {
-    id: 'proj-7',
-    image: 'https://framerusercontent.com/images/MM7F7DNjn9gGQjHqbiowegENsRY.png?width=960&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
     label: 'View Casestudy',
     aspect: 'portrait',
   },
@@ -128,7 +106,7 @@ export const ABOUT_SKILLS = [
 ];
 
 export const EXPERIENCE = [
-  { role: 'Software Engineer', company: 'Cool Enterprises Limited', period: 'Nov 2025 – Nov 2026' },
+  { role: 'Intern Software Engineer', company: 'Cool Enterprises Limited', period: 'Nov 2025 – Nov 2026' },
   { role: 'Founder & Software Engineer', company: 'Magengrim', period: 'Present' },
   { role: 'Independent Software Developer', company: 'Freelance', period: 'Ongoing' },
 ];
@@ -138,33 +116,21 @@ export const PROFILE_IMAGE = profileImg;
 export const RECENT_WORKS = [
   {
     id: 'rw-1',
-    image: 'https://framerusercontent.com/images/bed888CTflXNK3KFX1R7VhRMtE.png?width=933&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
+    image: caseStudy1Img,
+    href: 'https://investpine.online/',
+    alt: 'Pine case study',
   },
   {
     id: 'rw-2',
-    image: 'https://framerusercontent.com/images/JGI1jOpxUUfW0IRfPmx7eMGhc.png?width=686&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
+    image: magengrimImg,
+    href: 'https://magengrim.com/',
+    alt: 'Magengrim case study',
   },
   {
     id: 'rw-3',
-    image: 'https://framerusercontent.com/images/fsFDlU7CKq0E96MXMN9fUXrNw.png?width=1200&height=801',
-    href: LINKS.behance,
-    alt: 'project img',
-  },
-  {
-    id: 'rw-4',
-    image: 'https://framerusercontent.com/images/jlIAaI4caPj3oVLaxetMd2RvY.png?width=800&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
-  },
-  {
-    id: 'rw-5',
-    image: 'https://framerusercontent.com/images/RYRvZnstUexQMOl8zRyrvDfDT0.png?width=800&height=1200',
-    href: LINKS.behance,
-    alt: 'project img',
+    image: marketplaceImg,
+    href: '#top',
+    alt: 'Marketplace case study',
   },
 ];
 
@@ -284,47 +250,27 @@ export interface ReviewItem {
 
 export const CLIENT_REVIEWS: ReviewItem[] = [
   {
-    name: 'Richards Johnson',
-    role: 'Creative Director & Lead Designer',
-    avatar:
-      'https://framerusercontent.com/images/GTWhJyJde9nAeuMXqgYJh6jQhrU.jpg?width=800&height=1200',
+    name: 'Prince Joshua Chitseka',
+    role: 'Founder at Magengrim',
+    avatar: princeImg,
     quote:
-      '"Working with Meily was a seamless experience. Her ability to merge creativity with functionality resulted in designs that not only looked stunning but also drove meaningful engagement. Highly recommended!"',
+      '"Working with Jeffrey at Magengrim has been seamless. His ability to turn complex ideas into reliable, scalable software, from clean interfaces to solid backend architecture, consistently elevates what we build."',
     rating: '5.0',
   },
   {
-    name: 'June Lee',
-    role: 'CEO of GreenRoots',
-    avatar:
-      'https://framerusercontent.com/images/c5E9pkEhKO6BmnqFuXLWa9Xqw34.png?width=904&height=1200',
+    name: 'Francis Muwowo',
+    role: 'CEO at FSD Classic Security Services',
+    avatar: francisImg,
     quote:
-      '"Meily\'s strategic approach to design brought our brand vision to life. The packaging and brand elements she developed elevated our aesthetic and aligned perfectly with our sustainability values."',
-    rating: '5.0',
-  },
-  {
-    name: 'Jona Carter',
-    role: 'Founder of EcoLux',
-    avatar:
-      'https://framerusercontent.com/images/hSbSnYWGLq3elsCJfJAmFGgQZOc.png?width=1200&height=904',
-    quote:
-      '"Every project Meily touches turns into a perfect blend of design and purpose. She crafted packaging that reflected our eco-friendly mission while making our products stand out on the shelves."',
-    rating: '5.0',
-  },
-  {
-    name: 'Sofia Toms',
-    role: 'Founder at GreenK Studios',
-    avatar:
-      'https://framerusercontent.com/images/VG4Ga2U7ZktrC75M3Vg8eUynj4M.png?width=600&height=600',
-    quote:
-      '"Meily\'s designs speak for themselves — bold, strategic, and impactful. She took the time to understand our brand, delivering packaging concepts that resonated with our target audience and boosted our product\'s visibility."',
+      '"Jeffrey built the internal tools we rely on at FSD Classic Security Services. The systems he engineered streamlined our day-to-day operations and gave our team fast, dependable software tailored to our workflow."',
     rating: '5.0',
   },
 ];
 
 export const STATS = [
-  { value: 180, suffix: '+', label: 'design projects completed.' },
+  { value: 20, suffix: '+', label: 'Software projects completed.' },
   { value: 96, suffix: '%', label: 'Client satisfaction rate.' },
-  { value: 15, suffix: '+', label: 'Years of experience' },
+  { value: 5, suffix: '+', label: 'Years of experience' },
 ];
 
 export const FAQ_IMAGE =

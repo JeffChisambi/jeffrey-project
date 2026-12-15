@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import {
   CLIENT_REVIEWS,
-  LINKS,
   REVIEWS_HERO_IMAGE,
   STATS,
 } from '../data/content';
@@ -115,14 +114,13 @@ export const ReviewsSection: React.FC = () => {
                   marginTop: 6,
                 }}
               >
-                <a
-                  href={LINKS.bookCall}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   className="pf-btn pf-btn-primary"
+                  onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
                 >
                   Book a Free Call
-                </a>
+                </button>
                 <a href="#services" className="pf-btn pf-btn-secondary">
                   See Services
                 </a>

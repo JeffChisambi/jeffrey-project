@@ -20,7 +20,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  LINKS,
   MARQUEE_ROW_1,
   MARQUEE_ROW_2,
   SERVICE_CARDS,
@@ -98,7 +97,7 @@ export const ServicesSection: React.FC = () => {
               <h2 className="pf-h2">Services</h2>
 
               <p className="pf-subtitle" style={{ maxWidth: 480 }}>
-                Designing and engineering complete digital products—from intuitive
+                Designing and engineering complete digital products, from intuitive
                 interfaces and AI systems to scalable cloud infrastructure.
               </p>
 
@@ -114,14 +113,13 @@ export const ServicesSection: React.FC = () => {
               <hr className="pf-divider" style={{ margin: '6px 0' }} />
 
               <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-                <a
-                  href={LINKS.bookCall}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   className="pf-btn pf-btn-primary"
+                  onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
                 >
                   Book a Free Call
-                </a>
+                </button>
                 <a href="#projects" className="pf-btn pf-btn-secondary">
                   See Projects
                 </a>

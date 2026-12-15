@@ -158,6 +158,10 @@ export const InteractiveAvatar: React.FC = () => {
   const audioCtxRef = useRef<AudioContext | null>(null);
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactSent, setContactSent] = useState(false);
   const [quipText, setQuipText] = useState<string>(() => getTimeGreeting());
   const [quipIdx, setQuipIdx] = useState(-1);
   const [pinnedMood, setPinnedMood] = useState<Mood | null>(null);
@@ -188,6 +192,7 @@ export const InteractiveAvatar: React.FC = () => {
   const boopTimerRef = useRef<number>(0);
   const spinTimerRef = useRef<number>(0);
   const whisperTimerRef = useRef<number>(0);
+  const whisperLockUntilRef = useRef<number>(0);
   const tempMoodTimerRef = useRef<number>(0);
   const chargeTimerRef = useRef<number>(0);
   const chargeTriggeredRef = useRef(false);
@@ -272,7 +277,12 @@ export const InteractiveAvatar: React.FC = () => {
             const id = entry.target.id;
             if (SECTION_META[id]) {
               setActiveSection(id);
-              if (initialized && id !== lastShownSection && SECTION_META[id].whisper) {
+              if (
+                initialized &&
+                id !== lastShownSection &&
+                SECTION_META[id].whisper &&
+                Date.now() > whisperLockUntilRef.current
+              ) {
                 lastShownSection = id;
                 showWhisper(SECTION_META[id].whisper, 2400);
               }
@@ -339,11 +349,35 @@ export const InteractiveAvatar: React.FC = () => {
       }
     };
 
+    const onOrbWhisper = (e: Event) => {
+      const detail = (e as CustomEvent<{ message?: string; mood?: Mood; ms?: number }>).detail;
+      if (!detail?.message) return;
+      const ms = detail.ms ?? 4200;
+      whisperLockUntilRef.current = Date.now() + ms;
+      triggerBoop();
+      flashMood(detail.mood || 'curious', ms);
+      showWhisper(detail.message, ms);
+      if (soundOnRef.current) playOrbTone(audioCtxRef, 'boop');
+    };
+
+    const onOrbContact = () => {
+      setContactSent(false);
+      setContactOpen(true);
+      setMenuOpen(true);
+      triggerBoop();
+      flashMood('happy', 3000);
+      if (soundOnRef.current) playOrbTone(audioCtxRef, 'sparkle');
+    };
+
     window.addEventListener('click', onGlobalClick, { passive: true });
     window.addEventListener('keydown', onGlobalKey);
+    window.addEventListener('pf:orb-whisper', onOrbWhisper);
+    window.addEventListener('pf:orb-contact', onOrbContact);
     return () => {
       window.removeEventListener('click', onGlobalClick);
       window.removeEventListener('keydown', onGlobalKey);
+      window.removeEventListener('pf:orb-whisper', onOrbWhisper);
+      window.removeEventListener('pf:orb-contact', onOrbContact);
     };
   }, [flashMood, showWhisper, triggerBoop]);
 
@@ -1028,115 +1062,183 @@ export const InteractiveAvatar: React.FC = () => {
 
         {/* Interactive Monochrome Frosted-Glass Control Popover */}
         {menuOpen && (
-          <div className="pf-orb-popover" role="dialog" aria-label="Companion quick menu">
+          <div className="pf-orb-popover" role="dialog" aria-label={contactOpen ? 'Send a message to Jeffrey' : 'Companion quick menu'}>
             <div className="pf-orb-popover-head">
               <span className="pf-orb-status-dot" />
               <div className="pf-orb-head-copy">
-                <span className="pf-orb-quip">{quipText}</span>
+                <span className="pf-orb-quip">
+                  {contactOpen ? 'Send a quick message' : quipText}
+                </span>
                 <span className="pf-orb-meta">
-                  {SECTION_META[activeSection]?.label ?? 'Intro'} · {Math.round(scrollPct * 100)}%
+                  {contactOpen
+                    ? `To ${emailAddress}`
+                    : `${SECTION_META[activeSection]?.label ?? 'Intro'} · ${Math.round(scrollPct * 100)}%`}
                 </span>
               </div>
               <button
                 type="button"
                 className="pf-orb-close"
                 aria-label="Close companion menu"
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setContactOpen(false);
+                }}
               >
                 ×
               </button>
             </div>
 
-            {/* Expression switcher */}
-            <div className="pf-orb-row-label">Mood</div>
-            <div className="pf-orb-moods" role="group" aria-label="Avatar expressions">
-              {MOOD_CYCLE.map((m) => {
-                const isSelected = (pinnedMood ?? 'neutral') === m.id;
-                return (
+            {contactOpen ? (
+              <form
+                className="pf-orb-contact-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const trimmedEmail = contactEmail.trim();
+                  const trimmedMsg = contactMessage.trim();
+                  if (!trimmedEmail || !trimmedMsg) return;
+                  const subject = encodeURIComponent(`Project Inquiry from ${trimmedEmail}`);
+                  const body = encodeURIComponent(
+                    `From: ${trimmedEmail}\n\n${trimmedMsg}`
+                  );
+                  window.location.href = `mailto:${emailAddress}?subject=${subject}&body=${body}`;
+                  setContactSent(true);
+                  if (soundOn) playOrbTone(audioCtxRef, 'sparkle');
+                }}
+              >
+                <input
+                  type="email"
+                  required
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                  placeholder="Your email address"
+                  className="pf-orb-input"
+                  aria-label="Your email address"
+                />
+                <textarea
+                  required
+                  rows={3}
+                  value={contactMessage}
+                  onChange={(e) => setContactMessage(e.target.value)}
+                  placeholder="Short message..."
+                  className="pf-orb-textarea"
+                  aria-label="Short message"
+                />
+                <button type="submit" className="pf-orb-submit">
+                  {contactSent ? 'Opening email client ✓' : `Send to ${emailAddress}`}
+                </button>
+
+                <div className="pf-orb-whatsapp">
+                  <span>Or contact me directly on WhatsApp via </span>
+                  <a
+                    href="https://wa.me/265990342842"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    0990342842
+                  </a>
+                </div>
+
+                <button
+                  type="button"
+                  className="pf-orb-action-link"
+                  style={{ width: '100%' }}
+                  onClick={() => setContactOpen(false)}
+                >
+                  ← Back to Orb Controls
+                </button>
+              </form>
+            ) : (
+              <>
+                {/* Expression switcher */}
+                <div className="pf-orb-row-label">Mood</div>
+                <div className="pf-orb-moods" role="group" aria-label="Avatar expressions">
+                  {MOOD_CYCLE.map((m) => {
+                    const isSelected = (pinnedMood ?? 'neutral') === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        className={`pf-orb-mood-chip${isSelected ? ' is-selected' : ''}`}
+                        onClick={() => {
+                          triggerBoop();
+                          if (soundOn) playOrbTone(audioCtxRef, 'boop');
+                          setPinnedMood(m.id === 'neutral' ? null : m.id);
+                        }}
+                      >
+                        {m.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 3-Finish Material Switcher + Sound Toggle */}
+                <div className="pf-orb-row-between">
+                  <span className="pf-orb-row-label" style={{ marginBottom: 0 }}>Finish</span>
                   <button
-                    key={m.id}
                     type="button"
-                    className={`pf-orb-mood-chip${isSelected ? ' is-selected' : ''}`}
+                    className={`pf-orb-sound-btn${soundOn ? ' is-on' : ''}`}
                     onClick={() => {
-                      triggerBoop();
-                      if (soundOn) playOrbTone(audioCtxRef, 'boop');
-                      setPinnedMood(m.id === 'neutral' ? null : m.id);
+                      const next = !soundOn;
+                      setSoundOn(next);
+                      if (next) playOrbTone(audioCtxRef, 'sparkle');
                     }}
                   >
-                    {m.label}
+                    {soundOn ? 'Sound On' : 'Sound Off'}
                   </button>
-                );
-              })}
-            </div>
+                </div>
+                <div className="pf-orb-moods" role="group" aria-label="Orb finish">
+                  {SKIN_OPTIONS.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className={`pf-orb-mood-chip${skin === s.id ? ' is-selected' : ''}`}
+                      onClick={() => {
+                        triggerBoop();
+                        if (soundOn) playOrbTone(audioCtxRef, 'boop');
+                        setSkin(s.id);
+                      }}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
 
-            {/* 3-Finish Material Switcher + Sound Toggle */}
-            <div className="pf-orb-row-between">
-              <span className="pf-orb-row-label" style={{ marginBottom: 0 }}>Finish</span>
-              <button
-                type="button"
-                className={`pf-orb-sound-btn${soundOn ? ' is-on' : ''}`}
-                onClick={() => {
-                  const next = !soundOn;
-                  setSoundOn(next);
-                  if (next) playOrbTone(audioCtxRef, 'sparkle');
-                }}
-              >
-                {soundOn ? 'Sound On' : 'Sound Off'}
-              </button>
-            </div>
-            <div className="pf-orb-moods" role="group" aria-label="Orb finish">
-              {SKIN_OPTIONS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`pf-orb-mood-chip${skin === s.id ? ' is-selected' : ''}`}
-                  onClick={() => {
-                    triggerBoop();
-                    if (soundOn) playOrbTone(audioCtxRef, 'boop');
-                    setSkin(s.id);
-                  }}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Quick Utilities: Copy Email, Back to Top, Projects, Book a Call */}
-            <div className="pf-orb-actions">
-              <button
-                type="button"
-                className="pf-orb-action-link"
-                onClick={handleCopyEmail}
-              >
-                {copiedEmail ? 'Copied ✓' : 'Copy Email'}
-              </button>
-              <button
-                type="button"
-                className="pf-orb-action-link"
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                  setMenuOpen(false);
-                }}
-              >
-                Back to Top ↑
-              </button>
-              <a
-                href="#projects"
-                className="pf-orb-action-link"
-                onClick={() => setMenuOpen(false)}
-              >
-                Projects ↗
-              </a>
-              <a
-                href={LINKS.bookCall}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pf-orb-action-link pf-orb-action-primary"
-                onClick={() => setMenuOpen(false)}
-              >
-                Book a Call ↗
-              </a>
-            </div>
+                {/* Quick Utilities: Copy Email, Back to Top, Projects, Send Message */}
+                <div className="pf-orb-actions">
+                  <button
+                    type="button"
+                    className="pf-orb-action-link"
+                    onClick={handleCopyEmail}
+                  >
+                    {copiedEmail ? 'Copied ✓' : 'Copy Email'}
+                  </button>
+                  <button
+                    type="button"
+                    className="pf-orb-action-link"
+                    onClick={() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      setMenuOpen(false);
+                    }}
+                  >
+                    Back to Top ↑
+                  </button>
+                  <a
+                    href="#projects"
+                    className="pf-orb-action-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Projects ↗
+                  </a>
+                  <button
+                    type="button"
+                    className="pf-orb-action-link pf-orb-action-primary"
+                    onClick={() => setContactOpen(true)}
+                  >
+                    Message ✉
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

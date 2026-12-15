@@ -1,20 +1,34 @@
 import React, { useEffect, useRef } from 'react';
-import { GridProject, LINKS, PORTFOLIO_GRID, WIDE_CASE_STUDY } from '../data/content';
+import { GridProject, PORTFOLIO_GRID, WIDE_CASE_STUDY } from '../data/content';
 import { ArrowUpRightIcon } from './Icons';
 import { Reveal } from './Reveal';
 
-const LEFT_COL = PORTFOLIO_GRID.slice(0, 2);
-const CENTER_COL = PORTFOLIO_GRID.slice(2, 4);
-const RIGHT_COL = PORTFOLIO_GRID.slice(4, 6);
+const LEFT_COL = PORTFOLIO_GRID.slice(0, 1);
+const CENTER_COL = PORTFOLIO_GRID.slice(1, 2);
+const RIGHT_COL = PORTFOLIO_GRID.slice(2, 3);
+
+const notifyNoDomain = () => {
+  window.dispatchEvent(
+    new CustomEvent('pf:orb-whisper', {
+      detail: {
+        message: 'I have no domain for this at the moment.',
+        mood: 'curious',
+        ms: 4200,
+      },
+    })
+  );
+};
 
 const renderTile = (item: GridProject, delayMs: number, tileIndex: number, isCenter: boolean) => {
-  const isExternal = !item.isProfile;
+  const isExternal = item.href.startsWith('http');
+  const isNoDomain = item.href === '#top';
   return (
     <Reveal key={item.id} delay={delayMs}>
       <a
         href={item.href}
         target={isExternal ? '_blank' : undefined}
         rel={isExternal ? 'noopener noreferrer' : undefined}
+        onClick={isNoDomain ? notifyNoDomain : undefined}
         className={`pf-project-tile${isCenter ? ' pf-project-tile-center' : ''}${item.isProfile ? ' pf-project-tile-profile' : ''}`}
         aria-label={item.isProfile ? 'About Me' : `View Casestudy ${tileIndex + 1}`}
       >
@@ -92,12 +106,12 @@ export const ProjectsGrid: React.FC = () => {
 
           {/* Center Column (1.2fr, elevated focal column matching portfolite.framer.website) */}
           <div ref={centerColRef} className="pf-projects-col pf-projects-col-center">
-            {CENTER_COL.map((item, idx) => renderTile(item, 40 + idx * 70, 2 + idx, true))}
+            {CENTER_COL.map((item, idx) => renderTile(item, 40 + idx * 70, 1 + idx, true))}
           </div>
 
           {/* Right Column (1fr, staggered downward) */}
           <div className="pf-projects-col pf-projects-col-side">
-            {RIGHT_COL.map((item, idx) => renderTile(item, 80 + idx * 70, 4 + idx, false))}
+            {RIGHT_COL.map((item, idx) => renderTile(item, 80 + idx * 70, 2 + idx, false))}
           </div>
         </div>
 
@@ -141,14 +155,13 @@ export const ProjectsGrid: React.FC = () => {
             <a href="#projects" className="pf-btn pf-btn-secondary">
               All Projects
             </a>
-            <a
-              href={LINKS.bookCall}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               className="pf-btn pf-btn-primary"
+              onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
             >
               Book a Free Call
-            </a>
+            </button>
           </div>
         </Reveal>
       </div>

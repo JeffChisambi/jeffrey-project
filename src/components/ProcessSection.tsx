@@ -1,6 +1,6 @@
 import React from 'react';
 import { Compass, ListChecks, Sparkles } from 'lucide-react';
-import { LINKS, PROCESS_IMAGE, PROCESS_STEPS } from '../data/content';
+import { PROCESS_IMAGE, PROCESS_STEPS } from '../data/content';
 import { TargetBadgeIcon } from './Icons';
 import { Reveal } from './Reveal';
 
@@ -68,14 +68,13 @@ export const ProcessSection: React.FC = () => {
                     marginTop: 6,
                   }}
                 >
-                  <a
-                    href={LINKS.bookCall}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="pf-btn pf-btn-primary"
+                    onClick={() => window.dispatchEvent(new CustomEvent('pf:orb-contact'))}
                   >
                     Let&apos;s Discuss Your Project
-                  </a>
+                  </button>
                   <a href="#projects" className="pf-btn pf-btn-secondary">
                     See Projects
                   </a>
