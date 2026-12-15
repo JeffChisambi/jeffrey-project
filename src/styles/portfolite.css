@@ -1522,32 +1522,94 @@ img {
     width: 72px;
     height: 72px;
   }
+
+  .pf-orb-whisper {
+    width: max-content;
+    max-width: calc(100vw - 124px);
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .pf-desktop-avatar {
     top: 76px;
     left: 14px;
+    z-index: 48;
   }
 
   .pf-orb-btn {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
   }
 
-  .pf-orb-popover {
-    top: calc(100% + 12px);
-    left: 0;
-    width: min(296px, calc(100vw - 28px));
-    max-height: calc(100svh - 160px);
-    overflow-y: auto;
-  }
-
+  /* Expand cleanly across available width and grow downward so the navbar never clips it */
   .pf-orb-whisper {
-    max-width: calc(100vw - 98px);
-    white-space: normal;
-    line-height: 1.32;
+    top: 6px;
+    left: calc(100% + 10px);
+    width: max-content;
+    max-width: calc(100vw - 96px);
+    padding: 8px 13px;
     border-radius: 14px;
+    background: rgba(10, 10, 10, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.82);
+    font-size: 12.5px;
+    line-height: 1.38;
+    color: #ffffff;
+    white-space: normal;
+    overflow-wrap: break-word;
+    transform: none;
+    animation: pfWhisperInMobile 0.28s var(--ease-framer) forwards;
+  }
+
+  /* Drop popover cleanly below the orb with full mobile legibility */
+  .pf-orb-popover {
+    top: calc(100% + 10px);
+    left: 0;
+    width: min(320px, calc(100vw - 28px));
+    max-height: calc(100dvh - 156px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(10, 10, 10, 0.96);
+    border-color: rgba(255, 255, 255, 0.2);
+    animation: pfPopoverInMobile 0.28s var(--ease-framer) forwards;
+  }
+
+  .pf-orb-quip {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #ffffff;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom when focusing orb contact inputs */
+  .pf-orb-input,
+  .pf-orb-textarea {
+    font-size: 16px;
+  }
+}
+
+@keyframes pfWhisperInMobile {
+  from {
+    opacity: 0;
+    transform: translateX(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pfPopoverInMobile {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
